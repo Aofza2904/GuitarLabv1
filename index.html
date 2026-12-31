@@ -165,6 +165,19 @@ body[data-theme="light"] .chord-modal-card .steps{color:#334155!important}
 body[data-theme="light"] .chord-help,
 body[data-theme="light"] .hint{color:#52647b!important}
 
+
+/* Expanded TAB academy: clear illustrations and readable lesson panels */
+.tab-card{width:min(100%,900px);max-height:91vh;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.tab-tabs{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.tab-tab{min-height:42px;font-size:12px}
+.tab-pane{padding-bottom:4px}
+.tab-pane p{line-height:1.75}
+.tab-score,.tab-legend,.tab-tips,.tab-tip{box-shadow:0 2px 8px #17365b0b}
+.tab-neck{overflow:hidden;border:1px solid #cbdcf5}
+.tab-neck svg{max-height:290px}
+.tab-score pre{line-height:1.9;tab-size:2}
+.tab-tip-grid{align-items:stretch}
+@media(max-width:560px){.tab-card{max-height:94dvh;padding:13px}.tab-titlebar{margin:-13px -13px 12px;padding:14px 52px 14px 13px}.tab-tabs{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.tab-tab{min-height:40px;font-size:10px;padding:8px 2px}.tab-score,.tab-legend{padding:11px}.tab-score pre{font-size:10px;line-height:1.85}.tab-neck{padding:8px}.tab-neck svg{min-width:0}.tab-tip{padding:11px;font-size:12px}}
 </style></head><body><main class="wrap">
 <header class="top"><div class="brand"><div class="logo">♫</div><div>GUITAR LAB<small>LEARN • PLAY • CREATE</small></div></div><div class="top-tools"><span class="glow-dot" title="GuitarLab พร้อมใช้งาน"></span><label class="theme-label" for="themeSelect">ธีม</label><select id="themeSelect" aria-label="เลือกธีม"><option value="light">สว่าง</option><option value="dark">มืด</option></select></div></header>
 <section class="hero"><div class="eyebrow">YOUR GUITAR JOURNEY STARTS HERE</div><h1>ฝึกกีตาร์ให้เป็น<br><span style="color:var(--lime)">เล่นได้อย่างมั่นใจ</span></h1><p>เรียนรู้โน้ต คอร์ด สเกล และจังหวะ ผ่านคอกีตาร์แบบโต้ตอบ พร้อมบทเรียนที่ทำตามได้ทีละขั้น</p><div class="actions"><a class="btn" href="#fret">เริ่มฝึกคอกีตาร์</a><a class="btn alt" href="#lessons">ดูบทเรียน</a></div></section>
@@ -176,28 +189,144 @@ body[data-theme="light"] .hint{color:#52647b!important}
 <section id="practice" class="section"><div class="head"><div><h2>⏱ เมโทรนอมฝึกจังหวะ</h2><p>ตั้ง BPM แล้วกดเริ่มเพื่อฟังจังหวะ</p></div></div><div class="panel"><div class="practice"><div><div class="bpm" id="bpmVal">80 BPM</div><input id="bpm" class="range" type="range" min="40" max="200" value="80"></div><button id="metro" class="btn">▶ เริ่ม</button><button id="metroInfoOpen" class="metro-info-btn" type="button" aria-label="รายละเอียดการใช้งานเมโทรนอม" title="วิธีใช้งานเมโทรนอม">i</button><span class="hint" id="beat">พร้อมฝึก</span></div></div></section>
 <section id="feedback" class="section"><div class="head"><div><h2>💬 แนะนำ / คำติชม</h2><p>ส่งความคิดเห็นเพื่อช่วยพัฒนา GUITAR LAB</p></div></div><div class="panel"><form id="feedbackForm" class="feedback"><div class="field"><label>ชื่อ (ไม่บังคับ)</label><input id="sender" placeholder="ชื่อของคุณ"></div><div class="field"><label>หัวข้อ</label><select id="topic"><option>ข้อเสนอแนะ</option><option>แจ้งปัญหา</option><option>ขอเพิ่มบทเรียน</option><option>คำติชม</option></select></div><div class="field wide"><label>ข้อความ</label><textarea id="message" required placeholder="เขียนความคิดเห็นของคุณที่นี่..."></textarea></div><div class="wide"><button id="feedbackSubmit" class="btn" type="submit">กดเพื่อส่ง</button><p id="feedbackStatus" class="hint" role="status" aria-live="polite" hidden></p></div></form></div></section><footer class="footer">Made for guitar learners · <b>Credit By. อ๊อฟซ่า</b><br><span style="display:block;margin-top:6px">GUITAR LAB © 2026</span><div id="onlineBadge" style="display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:9px 14px;border:1px solid #31465e;border-radius:99px;background:#101b2b;color:#dce8f8;font-weight:700"><span style="width:8px;height:8px;border-radius:50%;background:#b7f34a;box-shadow:0 0 10px #b7f34a"></span><span>กำลังเชื่อมต่อจำนวนผู้ใช้งานออนไลน์…</span></div><div id="dailyStats" style="margin:12px auto 0;max-width:420px;padding:12px;border:1px solid #31465e;border-radius:14px;background:#101b2b;text-align:left"><div style="font-weight:800;color:#dce8f8">👀 ผู้ชมเว็บไซต์วันนี้: <span id="todayVisitors">กำลังโหลด…</span> คน</div><div style="margin-top:8px;color:#9eafc8;font-size:11px">สถิติผู้ชมรายวัน</div><div id="dailyList" style="margin-top:5px;color:#c5d2e4;font-size:12px">กำลังโหลดสถิติ…</div></div></footer><div id="metroInfoModal" class="tab-modal" aria-hidden="true"><div class="tab-card" role="dialog" aria-modal="true" aria-labelledby="metroInfoTitle"><div class="tab-titlebar" id="metroInfoTitle">⏱ คู่มือการใช้งานเมโทรนอม</div><button type="button" class="tab-close" id="metroInfoClose" aria-label="ปิด">×</button><div class="tab-intro"><b>เมโทรนอม (Metronome)</b> คือเครื่องให้จังหวะสม่ำเสมอ ช่วยฝึกเล่นให้ตรงเวลา รักษาความเร็ว และเปลี่ยนคอร์ดได้แม่นยำขึ้น</div><div class="tab-tip-grid"><div class="tab-tip"><b>1. BPM คืออะไร?</b>BPM = Beats Per Minute หรือจำนวนจังหวะต่อนาที เช่น 60 BPM คือ 1 จังหวะต่อวินาที และ 120 BPM คือ 2 จังหวะต่อวินาที</div><div class="tab-tip"><b>2. ปรับความเร็ว</b>เลื่อนแถบ BPM ได้ตั้งแต่ 40–200 เลือกความเร็วที่เล่นได้ถูกต้องก่อน ไม่จำเป็นต้องเริ่มเร็ว</div><div class="tab-tip"><b>3. เริ่มและหยุด</b>แตะปุ่ม ▶ เริ่ม เพื่อเปิดเสียงคลิก แตะ ■ หยุด เพื่อหยุดเสียงและเริ่มนับใหม่เมื่อเริ่มรอบถัดไป</div><div class="tab-tip"><b>4. ฟังจังหวะเน้น</b>ระบบเน้นเสียงจังหวะแรกของห้อง 4/4 ให้สูง/เด่นกว่าจังหวะอื่น ช่วยให้จับต้นห้องได้</div><div class="tab-tip"><b>5. ฝึกตีคอร์ด</b>เริ่มดีดลงทุกจังหวะ 1–2–3–4 เมื่อคล่องแล้วฝึกลง-ขึ้น โดยนับ “1 และ 2 และ 3 และ 4 และ”</div><div class="tab-tip"><b>6. เพิ่มความเร็วทีละน้อย</b>เริ่มประมาณ 50–70 BPM ตามความถนัด เมื่อเล่นสะอาดต่อเนื่องหลายรอบ ค่อยเพิ่มครั้งละ 2–5 BPM</div></div><div class="tab-score" style="margin-top:12px"><h4>ตัวอย่างการฝึกในห้อง 4/4</h4><pre>นับ:   1    2    3    4
 เสียง: ติ๊ก ติ๊ก ติ๊ก ติ๊ก
-มือขวา: ↓    ↓    ↓    ↓</pre><p>ฝึกเปลี่ยนคอร์ดหนึ่งคอร์ดต่อหนึ่งห้องก่อน จากนั้นค่อยเปลี่ยนคอร์ดทุก 2 หรือ 4 จังหวะตามเพลง</p></div><div class="tab-tip" style="margin-top:12px"><b>ถ้าไม่ได้ยินเสียง</b>เพิ่มเสียงอุปกรณ์ ตรวจโหมดเงียบ/การเชื่อมต่อหูฟัง แล้วแตะเริ่มอีกครั้งเพื่ออนุญาตเสียงจากเบราว์เซอร์</div><p class="tab-footer">เคล็ดลับ: ความแม่นยำสำคัญกว่าความเร็ว เล่นช้าแต่ตรงจังหวะจะพัฒนาได้ดีที่สุด</p></div></div><div id="tabGuideModal" class="tab-modal" aria-hidden="true"><div class="tab-card" role="dialog" aria-modal="true" aria-labelledby="tabGuideTitle"><div class="tab-titlebar" id="tabGuideTitle">🎸 การอ่าน TAB (Tablature)</div><button type="button" class="tab-close" id="tabGuideClose" aria-label="ปิด">×</button><div class="tab-tabs" role="tablist"><button class="tab-tab active" data-tab="tabWhat" type="button">♫ พื้นฐาน</button><button class="tab-tab" data-tab="tabExample" type="button">▶ ตัวอย่าง</button><button class="tab-tab" data-tab="tabSymbols" type="button">สัญลักษณ์</button><button class="tab-tab" data-tab="tabRhythm" type="button">จังหวะ</button><button class="tab-tab" data-tab="tabSteps" type="button">วิธีฝึก</button><button class="tab-tab" data-tab="tabTips" type="button">💡 เคล็ดลับ</button></div><div class="tab-pane active" id="tabWhat"><div class="tab-intro"><b>TAB (แท็บกีตาร์)</b> คือวิธีเขียนเพลงด้วยตัวเลขบนเส้น 6 เส้น แทนสายกีตาร์ ช่วยให้รู้ว่าต้องกดสายไหนและเฟรตใด โดยไม่ต้องอ่านโน้ตสากล</div><div class="tab-score"><h4>รู้จักเส้นทั้ง 6</h4><pre>สาย 1 (เสียงสูง)  e ─────────────  ← เส้นบนสุด
-สาย 2             B ─────────────
-สาย 3             G ─────────────
-สาย 4             D ─────────────
-สาย 5             A ─────────────
-สาย 6 (เสียงต่ำ)  E ─────────────  ← เส้นล่างสุด</pre><p>เส้นบนสุดคือสาย 1 (E เสียงสูง) และเส้นล่างสุดคือสาย 6 (E เสียงต่ำ)</p></div></div><div class="tab-pane" id="tabExample"><div class="tab-intro"><b>ตัวอย่าง TAB ง่าย ๆ</b> ลองอ่านจากซ้ายไปขวา เล่นทีละตัวเลขตามลำดับ</div><div class="tab-example-layout"><div class="tab-score"><h4>🎼 ตัวอย่างทำนอง</h4><pre>e|--0---0---3---0---|
-B|----1-------1---0-|
-G|--0---0---0---0---|
-D|------------------|
+มือขวา: ↓    ↓    ↓    ↓</pre><p>ฝึกเปลี่ยนคอร์ดหนึ่งคอร์ดต่อหนึ่งห้องก่อน จากนั้นค่อยเปลี่ยนคอร์ดทุก 2 หรือ 4 จังหวะตามเพลง</p></div><div class="tab-tip" style="margin-top:12px"><b>ถ้าไม่ได้ยินเสียง</b>เพิ่มเสียงอุปกรณ์ ตรวจโหมดเงียบ/การเชื่อมต่อหูฟัง แล้วแตะเริ่มอีกครั้งเพื่ออนุญาตเสียงจากเบราว์เซอร์</div><p class="tab-footer">เคล็ดลับ: ความแม่นยำสำคัญกว่าความเร็ว เล่นช้าแต่ตรงจังหวะจะพัฒนาได้ดีที่สุด</p></div></div><div id="tabGuideModal" class="tab-modal" aria-hidden="true"><div class="tab-card" role="dialog" aria-modal="true" aria-labelledby="tabGuideTitle"><div class="tab-titlebar" id="tabGuideTitle">🎸 คู่มืออ่าน TAB Guitar ฉบับละเอียด</div><button type="button" class="tab-close" id="tabGuideClose" aria-label="ปิด">×</button>
+<div class="tab-tabs" role="tablist">
+<button class="tab-tab active" data-tab="tabWhat" type="button">เริ่มต้น</button><button class="tab-tab" data-tab="tabStrings" type="button">สายกีตาร์</button><button class="tab-tab" data-tab="tabNumbers" type="button">ตัวเลข/เฟรต</button><button class="tab-tab" data-tab="tabExample" type="button">อ่านตัวอย่าง</button><button class="tab-tab" data-tab="tabTogether" type="button">เล่นพร้อมกัน</button><button class="tab-tab" data-tab="tabRhythm" type="button">จังหวะ</button><button class="tab-tab" data-tab="tabSymbols" type="button">สัญลักษณ์</button><button class="tab-tab" data-tab="tabTechniques" type="button">เทคนิค</button><button class="tab-tab" data-tab="tabSteps" type="button">แบบฝึกหัด</button>
+</div>
+<div class="tab-pane active" id="tabWhat">
+<div class="tab-intro"><b>TAB ย่อมาจาก Tablature</b> เป็นวิธีเขียนเพลงกีตาร์ด้วยเส้น 6 เส้นแทนสายกีตาร์ และใช้ตัวเลขบอกเฟรตที่ต้องกด จึงอ่านตำแหน่งบนคอกีตาร์ได้โดยไม่จำเป็นต้องอ่านโน้ตสากล</div>
+<div class="tab-tip-grid"><div class="tab-tip"><b>สิ่งที่ TAB บอกได้</b>สายที่เล่น, เฟรตที่กด, ลำดับโน้ต, โน้ตที่เล่นพร้อมกัน และสัญลักษณ์เทคนิค</div><div class="tab-tip"><b>สิ่งที่ TAB อาจบอกไม่ครบ</b>ความยาวโน้ตและจังหวะอาจไม่ชัด หากผู้เขียนไม่ใส่ก้านโน้ต/ค่าจังหวะ ต้องฟังเพลงหรือดูโน้ตประกอบ</div><div class="tab-tip"><b>อ่านจากทิศทางไหน</b>อ่านจากซ้ายไปขวา เหมือนอ่านประโยค ตัวเลขที่อยู่ถัดไปคือเหตุการณ์ถัดไป</div><div class="tab-tip"><b>ก่อนเริ่มเล่น</b>ตรวจการตั้งสาย (Tuning), เครื่องหมายจังหวะ (Time Signature), คาโป้ (Capo) และคำอธิบายสัญลักษณ์ของเพลง</div></div>
+<div class="tab-score" style="margin-top:12px"><h4>ตัวอย่างหน้าตา TAB</h4><pre>e|---0---1---3---1---0---|
+B|----------------------|
+G|----------------------|
+D|----------------------|
+A|----------------------|
+E|----------------------|</pre><p>ตัวอย่างนี้เล่นเฉพาะสาย 1 เรียงเฟรต 0, 1, 3, 1, 0 จากซ้ายไปขวา ส่วนเส้นอื่นไม่มีตัวเลข จึงไม่ต้องดีดสายนั้น</p></div>
+<div class="tab-tip" style="margin-top:12px"><b>ข้อควรจำ</b> TAB ไม่ได้บอกว่านิ้วไหนต้องใช้เสมอไป เว้นแต่มีตัวเลขนิ้วหรือคำแนะนำเพิ่ม ผู้เล่นเลือกนิ้วที่ทำให้เล่นต่อเนื่องและไม่เกร็งได้</div>
+</div>
+<div class="tab-pane" id="tabStrings">
+<div class="tab-intro"><b>จำเส้นทั้ง 6 ให้แม่น</b> เส้นบนสุดคือสาย 1 เสียงสูงที่สุด ส่วนเส้นล่างสุดคือสาย 6 เสียงต่ำที่สุด ไม่ใช่ภาพคอกีตาร์ที่มองจากด้านหน้าแล้วสลับบนล่าง</div>
+<div class="tab-neck"><b>ภาพประกอบ: แผนผัง 6 สายบน TAB</b><svg viewBox="0 0 660 260" role="img" aria-label="แผนผังสายกีตาร์ 6 สาย e B G D A E"><rect x="90" y="28" width="540" height="204" rx="12" fill="#70492e" stroke="#c89b68" stroke-width="4"/><g stroke="#e7d8c5"><path d="M90 52H630" stroke-width="2"/><path d="M90 88H630" stroke-width="2.5"/><path d="M90 124H630" stroke-width="3"/><path d="M90 160H630" stroke-width="3.5"/><path d="M90 196H630" stroke-width="4.5"/><path d="M90 232H630" stroke-width="6"/></g><g fill="#fff" font-size="19" font-weight="bold"><text x="18" y="58">1 · e</text><text x="18" y="94">2 · B</text><text x="18" y="130">3 · G</text><text x="18" y="166">4 · D</text><text x="18" y="202">5 · A</text><text x="18" y="238">6 · E</text></g><g fill="#f4f7fb" font-size="14"><text x="100" y="18">เสียงสูง</text><text x="545" y="254">เสียงต่ำ</text></g></svg></div>
+<div class="tab-score" style="margin-top:12px"><h4>มาตรฐานการตั้งสาย (Standard Tuning)</h4><pre>สาย 1  e  E4  เสียงสูงสุด
+สาย 2  B  B3
+สาย 3  G  G3
+สาย 4  D  D3
+สาย 5  A  A2
+สาย 6  E  E2  เสียงต่ำสุด</pre><p>ชื่อสายเรียงจากสาย 6 ไปสาย 1 คือ E–A–D–G–B–E แต่เมื่อเขียน TAB จะเรียงจากสาย 1 อยู่ด้านบนลงไปสาย 6 อยู่ด้านล่าง</p></div>
+<div class="tab-tip-grid" style="margin-top:12px"><div class="tab-tip"><b>สาย 1 (e)</b>สายเล็กสุด อยู่ด้านล่างของคอกีตาร์เมื่อถือเล่น เสียงแหลม</div><div class="tab-tip"><b>สาย 6 (E)</b>สายใหญ่สุด อยู่ด้านบนของคอกีตาร์เมื่อถือเล่น เสียงทุ้ม</div></div>
+</div>
+<div class="tab-pane" id="tabNumbers">
+<div class="tab-intro"><b>ตัวเลขคือหมายเลขเฟรต</b> เลข 0–9 หรือมากกว่านั้นไม่ได้แทนชื่อนิ้ว แต่บอกว่าต้องกดเฟรตใดบนสายที่ตัวเลขนั้นวางอยู่</div>
+<div class="tab-score"><h4>ความหมายของตัวเลข</h4><pre>e|--0---1---2---3---5---7---|
+   สายเปล่า 1   2   3   5   7</pre><p>0 = ดีดสายเปล่า ไม่กดเฟรต · 1 = กดเฟรต 1 · 2 = กดเฟรต 2 · 12 = กดเฟรต 12 (ตัวเลขสองหลักให้อ่านเป็นเลขเดียว)</p></div>
+<div class="tab-neck"><b>ภาพประกอบ: เลข 0, 1, 2, 3 อยู่ตรงไหน</b><svg viewBox="0 0 660 190" role="img" aria-label="คอกีตาร์แสดงเฟรตศูนย์ถึงสามและตำแหน่งกด"><rect x="28" y="32" width="604" height="112" rx="8" fill="#815536" stroke="#c89b68" stroke-width="4"/><g stroke="#eadbc8" stroke-width="2"><path d="M28 50H632M28 68H632M28 86H632M28 104H632M28 122H632"/></g><g stroke="#dce4ee" stroke-width="5"><path d="M100 32V144M250 32V144M400 32V144M550 32V144"/></g><g fill="#fff" font-size="18" font-weight="bold" text-anchor="middle"><text x="62" y="23">0 สายเปล่า</text><text x="175" y="23">เฟรต 1</text><text x="325" y="23">เฟรต 2</text><text x="475" y="23">เฟรต 3</text></g><g fill="#7fe1ff" stroke="#fff" stroke-width="3"><circle cx="62" cy="50" r="11"/><circle cx="175" cy="68" r="11"/><circle cx="325" cy="86" r="11"/><circle cx="475" cy="104" r="11"/></g><g fill="#1d2a3c" font-size="14" font-weight="bold" text-anchor="middle"><text x="62" y="174">ไม่กด</text><text x="175" y="174">กดช่องแรก</text><text x="325" y="174">กดช่องสอง</text><text x="475" y="174">กดช่องสาม</text></g></svg><p>เฟรตคือช่องระหว่างเส้นโลหะ ให้วางปลายนิ้วในช่องใกล้เส้นเฟรตด้านหย่องเล็กน้อย ไม่วางทับบนเส้นโลหะ</p></div>
+<div class="tab-tip-grid" style="margin-top:12px"><div class="tab-tip"><b>เครื่องหมาย x</b>มักหมายถึงไม่เล่นสายนั้นในคอร์ด หรือเสียง muted ตามบริบท ไม่ใช่เฟรตเลข x</div><div class="tab-tip"><b>เส้นขีด -</b>เป็นเส้นสายที่ลากต่อเพื่อจัดตำแหน่ง ไม่ได้แปลว่าต้องดีดทุกขีด</div></div>
+</div>
+<div class="tab-pane" id="tabExample">
+<div class="tab-intro"><b>ฝึกอ่านทีละตัว</b> มองตำแหน่งตัวเลขบนเส้นก่อน แล้วอ่านจากซ้ายไปขวา อย่าอ่านจากบนลงล่าง</div>
+<div class="tab-example-layout"><div class="tab-score"><h4>ตัวอย่าง A: เล่นโน้ตทีละตัว</h4><pre>e|--0---1---3---1---0---|
+B|---------------------|
+G|---------------------|
+D|---------------------|
+A|---------------------|
+E|---------------------|</pre><p>ทุกตัวอยู่บนเส้น e จึงเล่นสาย 1 ทั้งหมด: สายเปล่า → เฟรต 1 → เฟรต 3 → เฟรต 1 → สายเปล่า</p></div><div class="tab-legend"><h4>ลำดับการเล่น</h4><p>① ดีดสาย 1 เปล่า</p><p>② กดสาย 1 เฟรต 1</p><p>③ กดสาย 1 เฟรต 3</p><p>④ กลับเฟรต 1</p><p>⑤ ปล่อยเป็นสายเปล่า</p></div></div>
+<div class="tab-score" style="margin-top:12px"><h4>ตัวอย่าง B: เปลี่ยนสาย</h4><pre>e|--------------0---|
+B|----------1-------|
+G|------0-----------|
+D|--2---------------|
 A|------------------|
-E|------------------|</pre><p>เริ่มจากซ้ายไปขวา: เล่นสาย 1 เฟรต 0 จากนั้นสาย 2 เฟรต 1 และทำตามตัวเลขถัดไป</p></div><div class="tab-legend"><h4>💡 ความหมายตัวเลข</h4><p><span class="tab-number">0</span> ไม่ต้องกดเฟรต เล่นสายเปล่า</p><p><span class="tab-number">1</span> กดเฟรตที่ 1</p><p><span class="tab-number">2</span> กดเฟรตที่ 2</p><p><span class="tab-number">3</span> กดเฟรตที่ 3</p><p><b>—</b> เส้นเปล่าคือยังไม่ต้องดีดสายนั้นในจังหวะนั้น</p></div></div><div class="tab-neck"><b>ภาพประกอบคอกีตาร์ · ตัวอย่างตำแหน่งเฟรต</b><svg viewBox="0 0 640 116" role="img" aria-label="ภาพคอกีตาร์แสดงสายและเฟรต 0 ถึง 3"><defs><linearGradient id="tabWood" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#9a6941"/><stop offset="1" stop-color="#50321f"/></linearGradient></defs><rect x="8" y="18" width="624" height="82" rx="7" fill="url(#tabWood)" stroke="#c99b68" stroke-width="3"/><g stroke="#e5d6c3" stroke-width="2"><path d="M8 31H632M8 44H632M8 57H632M8 70H632M8 83H632"/></g><g stroke="#d7dce4" stroke-width="4"><path d="M95 18V100M230 18V100M365 18V100M500 18V100"/></g><g fill="#f3f7ff" font-size="13" font-weight="bold" text-anchor="middle"><text x="45" y="13">0</text><text x="160" y="13">1</text><text x="295" y="13">2</text><text x="430" y="13">3</text></g><g fill="#8de0ff" stroke="#fff" stroke-width="2"><circle cx="45" cy="31" r="8"/><circle cx="160" cy="44" r="8"/><circle cx="295" cy="57" r="8"/><circle cx="430" cy="70" r="8"/></g></svg></div></div><div class="tab-pane" id="tabTips"><div class="tab-intro"><b>ฝึกอ่าน TAB ให้คล่อง</b> จำหลักง่าย ๆ แล้วค่อยเพิ่มความเร็ว</div><div class="tab-tip-grid"><div class="tab-tip"><b>1. อ่านจากซ้ายไปขวา</b>ตัวเลขที่อยู่ตรงกันในแนวตั้งหมายถึงเล่นพร้อมกัน</div><div class="tab-tip"><b>2. ดูชื่อสายก่อน</b>เส้นแต่ละเส้นแทนสายกีตาร์หนึ่งสาย อย่าสลับสายบนกับสายล่าง</div><div class="tab-tip"><b>3. เลข 0 คือสายเปล่า</b>ดีดสายโดยไม่ต้องกดเฟรต ส่วนเลขอื่นให้กดตามช่อง</div><div class="tab-tip"><b>4. เริ่มเล่นช้า ๆ</b>ฝึกให้เสียงชัดก่อน แล้วค่อยเพิ่มความเร็วตามจังหวะ</div></div><div class="tab-footer">เคล็ดลับ: ถ้ามีเลขซ้อนกันในแนวตั้ง ให้ดีดพร้อมกันเป็นคอร์ด</div></div><div class="tab-pane" id="tabSymbols"><div class="tab-intro"><b>สัญลักษณ์ TAB ที่พบบ่อย</b> อ่านสัญลักษณ์ก่อนเล่น เพราะบางตัวบอกเทคนิคการเล่น ไม่ใช่เลขเฟรต</div><div class="tab-tip-grid"><div class="tab-tip"><b>h — Hammer-on</b>ดีดโน้ตแรก แล้วใช้นิ้วอีกนิ้วเคาะลงเฟรตที่สูงกว่าโดยไม่ดีดซ้ำ เช่น 5h7</div><div class="tab-tip"><b>p — Pull-off</b>กดสองโน้ตไว้ ดีดครั้งเดียวแล้วเกี่ยว/ปล่อยนิ้วบนให้โน้ตต่ำดัง เช่น 7p5</div><div class="tab-tip"><b>/ หรือ \\ — Slide</b>ดีดโน้ตแล้วเลื่อนนิ้วไปเฟรตเป้าหมายโดยรักษาแรงกด เช่น 5/7 หรือ 7\\5</div><div class="tab-tip"><b>b / r — Bend / Release</b>ดันสายให้เสียงสูงขึ้นตามที่ระบุ แล้วผ่อนกลับ เช่น 7b9</div><div class="tab-tip"><b>~ — Vibrato</b>ขยับนิ้วขึ้นลงเล็กน้อยเพื่อให้เสียงสั่นอย่างควบคุม</div><div class="tab-tip"><b>x — Muted note</b>แตะสายเบา ๆ ไม่ให้เกิดเสียงโน้ตชัด แล้วดีดให้เกิดเสียงเคาะ</div><div class="tab-tip"><b>PM — Palm mute</b>ใช้ขอบฝ่ามือขวาแตะใกล้หย่องเพื่อลดหางเสียง</div><div class="tab-tip"><b>( ) — Ghost note</b>โน้ตเบามากหรือเสียงแผ่ว ให้ดูบริบทของเพลงประกอบ</div></div><p class="tab-footer">หมายเหตุ: รูปแบบการเขียนอาจต่างกันเล็กน้อยตามผู้เรียบเรียง ควรอ่านคำอธิบายสัญลักษณ์ของ TAB ชุดนั้นด้วย</p></div><div class="tab-pane" id="tabRhythm"><div class="tab-intro"><b>อ่านเวลาและจังหวะใน TAB</b> TAB บางชุดวางระยะห่างของตัวเลขให้พอมองจังหวะได้ แต่ถ้าไม่มีโน้ตบอกค่าเวลา ควรดูร่วมกับเพลงหรือสัญลักษณ์จังหวะ</div><div class="tab-score"><h4>ตัวอย่างนับ 1 และ 2 และ 3 และ 4 และ</h4><pre>นับ:  1  &  2  &  3  &  4  &
-e|---0-----1-----3-----1-----|
-B|--------------------------|
-G|--------------------------|
-D|--------------------------|
-A|--------------------------|
-E|--------------------------|</pre><p>ตัวเลขแต่ละตัวคือจุดที่ต้องดีดตามตำแหน่งเวลา ช่องว่างไม่ได้แปลว่าต้องหยุดยาวเสมอไป ต้องอาศัยจังหวะเพลงกำกับ</p></div><div class="tab-tip-grid"><div class="tab-tip"><b>♩ โน้ตตัวดำ</b>โดยทั่วไปกินเวลา 1 จังหวะในห้อง 4/4</div><div class="tab-tip"><b>♪ โน้ตเขบ็ต 1 ชั้น</b>โดยทั่วไปกินครึ่งจังหวะ เล่นได้ 2 ตัวต่อ 1 จังหวะ</div><div class="tab-tip"><b>𝅗𝅥 โน้ตตัวขาว</b>โดยทั่วไปกิน 2 จังหวะ</div><div class="tab-tip"><b>𝅝 โน้ตตัวกลม</b>โดยทั่วไปกิน 4 จังหวะ</div></div><p class="tab-footer">ค่าเหล่านี้เป็นพื้นฐานในอัตราจังหวะทั่วไป เช่น 4/4; เครื่องหมายประจำจังหวะและตัวผูกเสียงอาจเปลี่ยนระยะเวลาจริง</p></div><div class="tab-pane" id="tabSteps"><div class="tab-intro"><b>ขั้นตอนอ่าน TAB ตั้งแต่เริ่มจนเล่นได้</b></div><ol style="padding-left:22px;color:#263d61;line-height:1.8"><li>ดูว่ากีตาร์ตั้งสายมาตรฐาน E–A–D–G–B–E หรือมีการปรับสายพิเศษ</li><li>ดูเส้น 6 เส้น: บนสุดคือสาย 1 เสียงสูง และล่างสุดคือสาย 6 เสียงต่ำ</li><li>อ่านตัวเลขจากซ้ายไปขวา โดยตัวเลขบอกเฟรตที่ต้องกดบนสายนั้น</li><li>เลข 0 คือดีดสายเปล่า; เลข 1 ขึ้นไปคือกดเฟรตตามเลข</li><li>ตัวเลขที่เรียงตรงกันแนวตั้งมักหมายถึงเล่นพร้อมกัน เช่น คอร์ด</li><li>ถ้าตัวเลขเรียงต่อกันคนละตำแหน่ง ให้เล่นทีละตัวตามลำดับ</li><li>ตรวจสัญลักษณ์พิเศษ เช่น h, p, /, b, ~ ก่อนเริ่ม</li><li>ใช้เมโทรนอมตั้งช้า ๆ เล่นให้ตรงจังหวะและเสียงชัด แล้วค่อยเพิ่ม BPM</li><li>แบ่งฝึกทีละห้องหรือทีละวลี ทำซ้ำจนคล่องก่อนต่อส่วนถัดไป</li></ol><div class="tab-score"><h4>แบบฝึกหัดแรก</h4><pre>e|--0--1--2--3--|
-B|-------------|
-G|-------------|
-D|-------------|
-A|-------------|
-E|-------------|</pre><p>ดีดสาย 1 ไล่จากสายเปล่าไปเฟรต 3 ช้า ๆ ใช้นิ้วชี้กดเฟรต 1 นิ้วกลางเฟรต 2 และนิ้วนางเฟรต 3 โดยวางใกล้เส้นเฟรตด้านหย่อง</p></div></div></div></div></main>
+E|------------------|</pre><p>เริ่มสาย 4 เฟรต 2 → สาย 3 เปล่า → สาย 2 เฟรต 1 → สาย 1 เปล่า แต่ละตำแหน่งเกิดตามลำดับจากซ้ายไปขวา</p></div>
+<div class="tab-tip" style="margin-top:12px"><b>ฝึกสายตา</b> ใช้นิ้วชี้ไล่ตามตำแหน่งบนจอทีละเหตุการณ์ แล้วพูดออกเสียงว่า “สายอะไร เฟรตอะไร” ก่อนหยิบกีตาร์เล่น</div>
+</div>
+<div class="tab-pane" id="tabTogether">
+<div class="tab-intro"><b>ตัวเลขที่ตรงกันในแนวตั้ง = เล่นพร้อมกัน</b> ถ้าตัวเลขอยู่คนละตำแหน่งตามแนวนอน จะเป็นคนละจังหวะ/คนละเหตุการณ์</div>
+<div class="tab-score"><h4>ตัวอย่างคอร์ด Em: ดีด 6 สายพร้อมกัน</h4><pre>e|--0--
+B|--0--
+G|--0--
+D|--2--
+A|--2--
+E|--0--</pre><p>ตัวเลขทั้งหกเรียงตรงกันเป็นแนวตั้ง จึงดีดพร้อมกันเป็นคอร์ด Em: สาย 6 เปล่า, สาย 5 เฟรต 2, สาย 4 เฟรต 2, สาย 3 เปล่า, สาย 2 เปล่า, สาย 1 เปล่า</p></div>
+<div class="tab-neck"><b>ภาพประกอบ: กลุ่มโน้ตที่ดีดพร้อมกัน</b><svg viewBox="0 0 660 230" role="img" aria-label="TAB คอร์ด Em ตัวเลขเรียงแนวตั้ง"><rect x="12" y="12" width="636" height="206" rx="12" fill="#fff" stroke="#cbdcf5" stroke-width="2"/><g stroke="#667b98" stroke-width="2"><path d="M90 48H620M90 78H620M90 108H620M90 138H620M90 168H620M90 198H620"/></g><g fill="#1260c9" font-size="22" font-weight="bold"><text x="18" y="55">e|</text><text x="18" y="85">B|</text><text x="18" y="115">G|</text><text x="18" y="145">D|</text><text x="18" y="175">A|</text><text x="18" y="205">E|</text></g><g fill="#0758c7" font-size="25" font-weight="bold" text-anchor="middle"><text x="190" y="55">0</text><text x="190" y="85">0</text><text x="190" y="115">0</text><text x="190" y="145">2</text><text x="190" y="175">2</text><text x="190" y="205">0</text></g><path d="M230 42V204" stroke="#e05c5c" stroke-width="3" stroke-dasharray="6 5"/><text x="270" y="120" fill="#263d61" font-size="19" font-weight="bold">ดีดพร้อมกันทั้ง 6 สาย</text></svg></div>
+<div class="tab-score" style="margin-top:12px"><h4>ตัวอย่างไล่เสียง (เล่นทีละตัว)</h4><pre>e|--------0---|
+B|------0-----|
+G|----0-------|
+D|--2---------|
+A|------------|
+E|0-----------|</pre><p>ตัวเลขไม่ได้เรียงตรงกัน จึงไล่เล่นทีละตัวจากซ้ายไปขวา เริ่มสาย 6 เปล่า แล้วสาย 4 เฟรต 2, สาย 3 เปล่า, สาย 2 เปล่า, สาย 1 เปล่า</p></div>
+</div>
+<div class="tab-pane" id="tabRhythm">
+<div class="tab-intro"><b>จังหวะคือ “เมื่อไร” และ “นานเท่าไร” ที่ต้องเล่น</b> ตัวเลขบอกตำแหน่งนิ้ว แต่ระยะห่างใน TAB อย่างเดียวไม่รับประกันค่าเวลาเสมอไป ต้องดูสัญลักษณ์จังหวะหรือฟังเพลงประกอบ</div>
+<div class="tab-score"><h4>นับ 4/4 แบบพื้นฐาน</h4><pre>นับ:     1   และ   2   และ   3   และ   4   และ
+ดีดลง:   ↓         ↓         ↓         ↓
+ดีดขึ้น:     ↑         ↑         ↑</pre><p>การนับ “1 และ 2 และ 3 และ 4 และ” แบ่งแต่ละจังหวะหลักออกเป็นสองส่วนเท่า ๆ กัน เหมาะสำหรับฝึกเขบ็ตหนึ่งชั้น/จังหวะลง-ขึ้น</p></div>
+<div class="tab-tip-grid" style="margin-top:12px"><div class="tab-tip"><b>โน้ตตัวกลม</b>4 จังหวะใน 4/4</div><div class="tab-tip"><b>โน้ตตัวขาว</b>2 จังหวะ</div><div class="tab-tip"><b>โน้ตตัวดำ</b>1 จังหวะ</div><div class="tab-tip"><b>เขบ็ต 1 ชั้น</b>ครึ่งจังหวะ (2 ตัวต่อ 1 จังหวะ)</div><div class="tab-tip"><b>เขบ็ต 2 ชั้น</b>หนึ่งในสี่จังหวะ (4 ตัวต่อ 1 จังหวะ)</div><div class="tab-tip"><b>จุดหลังตัวโน้ต</b>เพิ่มความยาวครึ่งหนึ่งของค่าเดิม เช่น ตัวดำจุด = 1.5 จังหวะ</div></div>
+<div class="tab-score" style="margin-top:12px"><h4>ตัวอย่างจังหวะกับแท็บ</h4><pre>นับ:   1   &   2   &   3   &   4   &
+e|-----0-------1-------3-------1---|
+B|---------------------------------|
+G|---------------------------------|
+D|---------------------------------|
+A|---------------------------------|
+E|---------------------------------|</pre><p>ตำแหน่งตัวเลขต้องสัมพันธ์กับการนับด้านบน ตัวอย่างนี้วางโน้ตบนจังหวะหลัก 1, 2, 3, 4 ส่วนช่องว่างระหว่างจังหวะเป็นตำแหน่ง “และ”</p></div>
+<div class="tab-tip" style="margin-top:12px"><b>พักเสียง (Rest)</b> ในโน้ตมาตรฐานจะมีเครื่องหมายพักที่บอกช่วงเงียบ แต่ TAB แบบตัวอักษรบางเว็บไม่แสดงเครื่องหมายพักชัดเจน หากไม่แน่ใจให้ฟังต้นฉบับและดูโน้ตประกอบ อย่าตีความช่องว่างยาว ๆ เป็นค่าพักโดยเดาเอง</div>
+</div>
+<div class="tab-pane" id="tabSymbols">
+<div class="tab-intro"><b>สัญลักษณ์ที่พบได้บ่อย</b> อ่านคำอธิบายของผู้เขียน TAB ด้วย เพราะบางเว็บใช้รูปแบบต่างกันเล็กน้อย</div>
+<div class="tab-tip-grid">
+<div class="tab-tip"><b>h · Hammer-on</b>ดีดโน้ตแรก แล้วใช้นิ้วอีกนิ้วเคาะลงเฟรตสูงกว่าโดยไม่ดีดซ้ำ เช่น 5h7</div><div class="tab-tip"><b>p · Pull-off</b>กดสองเฟรตไว้ ดีดครั้งเดียว แล้วเกี่ยว/ปล่อยนิ้วบนให้โน้ตต่ำดัง เช่น 7p5</div>
+<div class="tab-tip"><b>/ · Slide ขึ้น</b>ดีดแล้วเลื่อนนิ้วไปเฟรตสูงกว่า เช่น 5/7</div><div class="tab-tip"><b>\ · Slide ลง</b>ดีดแล้วเลื่อนนิ้วไปเฟรตต่ำกว่า เช่น 7\5</div>
+<div class="tab-tip"><b>b · Bend</b>ดันสายให้เสียงสูงขึ้น เช่น 7b9 หมายถึงดันจากเสียงเฟรต 7 ไปให้ได้ระดับเสียงเทียบเท่าเฟรต 9</div><div class="tab-tip"><b>r · Release</b>ผ่อนสายกลับหลัง bend เช่น 9r7</div>
+<div class="tab-tip"><b>~ · Vibrato</b>สั่นเสียงด้วยการขยับสาย/นิ้วอย่างควบคุม เพื่อให้เสียงมีชีวิตชีวา</div><div class="tab-tip"><b>x · Muted note</b>แตะสายให้เสียงไม่เป็นโน้ตชัด แล้วดีดให้เกิดเสียงเพอร์คัสซีฟ</div>
+<div class="tab-tip"><b>PM · Palm mute</b>ใช้ขอบฝ่ามือขวาแตะสายใกล้หย่อง ทำให้เสียงสั้นและทึบ</div><div class="tab-tip"><b>(5) · Ghost note</b>โน้ตเสียงเบามากหรือเน้นเป็นเสียงผ่าน ขึ้นกับรูปแบบ TAB</div>
+<div class="tab-tip"><b> let ring / R</b>ปล่อยให้โน้ตหรือสายกังวานต่อ อย่าหยุดเสียงเร็วเกินไป</div><div class="tab-tip"><b>t · Tapping</b>ใช้ปลายนิ้วมือขวาเคาะลงบนเฟรตบนคอเพื่อสร้างโน้ต โดยมักใช้ร่วมกับ hammer-on/pull-off</div>
+</div>
+<div class="tab-score" style="margin-top:12px"><h4>อ่านตัวอย่างสัญลักษณ์</h4><pre>e|--5h7--7p5--5/8--8\\5--|
+B|----------------------|
+G|----------------------|
+D|----------------------|
+A|----------------------|
+E|----------------------|</pre><p>อ่านเป็นชุด: hammer-on จาก 5 ไป 7, pull-off จาก 7 กลับ 5, slide จาก 5 ไป 8 และ slide กลับจาก 8 ไป 5</p></div>
+</div>
+<div class="tab-pane" id="tabTechniques">
+<div class="tab-intro"><b>เทคนิคการเล่นให้เสียงชัด</b> อ่าน TAB ได้แล้วต้องรู้วิธีลงนิ้วและดีดให้ได้เสียงตรงตามที่เขียน</div>
+<div class="tab-tip-grid">
+<div class="tab-tip"><b>การกดเฟรต</b>ใช้นิ้วตั้งปลายให้โค้ง กดใกล้เส้นเฟรตด้านหย่องเล็กน้อย ใช้แรงเท่าที่ทำให้เสียงไม่บอด ไม่กดทับเส้นโลหะ</div><div class="tab-tip"><b>การดีด</b>เริ่มดีดสลับลง-ขึ้นตามความถนัด ดีดใกล้ตำแหน่งระหว่างปิ๊กอัพ/รูเสียง และหลีกเลี่ยงการเหวี่ยงมือกว้างเกินไป</div>
+<div class="tab-tip"><b>การ mute สาย</b>ถ้ามีสายที่ไม่ต้องการให้ดัง ใช้มือซ้ายแตะสายข้างเคียงหรือมือขวาควบคุมสายเบสไม่ให้กังวาน</div><div class="tab-tip"><b>Hammer-on / Pull-off</b>ทำให้เสียงโน้ตต่อเนื่อง มือซ้ายต้องกดและปล่อยอย่างแม่นยำ ไม่ยกนิ้วสูงเกินจำเป็น</div>
+<div class="tab-tip"><b>Slide</b>รักษาแรงกดขณะเลื่อนนิ้วตามสาย อย่ายกนิ้วจนเสียงขาดก่อนถึงโน้ตปลายทาง</div><div class="tab-tip"><b>Bend</b>ใช้แรงจากนิ้วหลายตัวช่วยกันดันสาย ค่อย ๆ ฟังระดับเสียงเป้าหมาย อย่าฝืนข้อมือ</div>
+<div class="tab-tip"><b>Vibrato</b>เริ่มจากการสั่นช้าและแคบ คุมให้เสียงอยู่รอบระดับโน้ตเดิม ไม่สั่นกว้างจนเพี้ยน</div><div class="tab-tip"><b>อ่าน Tapping</b>ถ้าเห็น t หรือ T ให้สังเกตโน้ตที่มือขวาต้องเคาะ แล้วต่อเสียงด้วย pull-off/hammer-on ตามลำดับ</div>
+</div>
+<div class="tab-score" style="margin-top:12px"><h4>ตัวอย่าง Tapping แบบง่าย</h4><pre>e|--5h8t12p8p5--|
+B|--------------|
+G|--------------|
+D|--------------|
+A|--------------|
+E|--------------|</pre><p>ตัวอย่างแนวคิด: เริ่มเฟรต 5 ด้วยมือซ้าย → hammer-on เฟรต 8 → มือขวา tap เฟรต 12 → pull-off กลับ 8 และ 5 หมายเหตุ: สัญกรณ์ tapping แตกต่างกันตามผู้เขียน TAB</p></div>
+<div class="tab-tip" style="margin-top:12px"><b>ความปลอดภัยของมือ</b> หากเจ็บหรือชาที่ข้อมือ/นิ้ว ให้หยุดพัก ปรับท่าจับ และอย่าฝืนเพิ่มแรงหรือความเร็ว</div>
+</div>
+<div class="tab-pane" id="tabSteps">
+<div class="tab-intro"><b>แผนฝึกจากมือใหม่สู่การอ่านเพลงจริง</b> ฝึกทีละขั้นและให้เสียงสะอาดก่อนเพิ่มความเร็ว</div>
+<ol style="padding-left:22px;color:#263d61;line-height:1.85"><li>ตรวจว่าตั้งสายตรงกับ TAB หรือไม่ เช่น Standard E–A–D–G–B–E และตรวจ capo/tuning พิเศษ</li><li>อ่านชื่อสายบนเส้นทั้ง 6 ให้ถูก โดยเส้นบนสุดเป็นสาย 1 และเส้นล่างสุดเป็นสาย 6</li><li>มองตัวเลขแต่ละตัวแล้วบอกชื่อสายและเฟรตก่อนเล่น</li><li>แยกให้ออกว่าตัวเลขเรียงแนวนอนเป็นลำดับ หรือเรียงแนวตั้งเป็นการเล่นพร้อมกัน</li><li>เริ่มเล่นช้ามาก ใช้เมโทรนอม 40–60 BPM หรือความเร็วที่เล่นได้โดยไม่ผิด</li><li>แบ่ง TAB เป็นช่วงสั้น ๆ 1–2 ห้อง ฝึกวนจนเล่นได้โดยไม่สะดุด</li><li>เพิ่มความเร็วครั้งละ 2–5 BPM เมื่อเล่นถูกต่อเนื่องหลายรอบ</li><li>เมื่อคล่องแล้วค่อยเติมเทคนิค เช่น alternate picking, hammer-on, pull-off และ slide</li><li>ลองเล่นไปพร้อมเพลงต้นฉบับ แล้วตรวจจังหวะ น้ำหนักเสียง และการหยุดเสียง</li></ol>
+<div class="tab-score"><h4>แบบฝึก 1 · ไล่เฟรตสายเดียว</h4><pre>e|--0--1--2--3--|--3--2--1--0--|
+B|-------------|--------------|
+G|-------------|--------------|
+D|-------------|--------------|
+A|-------------|--------------|
+E|-------------|--------------|</pre><p>เล่นสาย 1 เท่านั้น ใช้นิ้วชี้เฟรต 1 นิ้วกลางเฟรต 2 นิ้วนางเฟรต 3 แล้วไล่กลับ อย่ารีบยกนิ้วและฟังทุกโน้ตให้ชัด</p></div>
+<div class="tab-score" style="margin-top:12px"><h4>แบบฝึก 2 · สลับสาย</h4><pre>e|----------------0--|
+B|------------1------|
+G|--------0----------|
+D|----2--------------|
+A|-------------------|
+E|0------------------|</pre><p>ไล่จากสาย 6 เปล่า → สาย 4 เฟรต 2 → สาย 3 เปล่า → สาย 2 เฟรต 1 → สาย 1 เปล่า ฝึกให้ปิ๊กลงสายถูกเส้น</p></div>
+<div class="tab-score" style="margin-top:12px"><h4>แบบฝึก 3 · คอร์ด Em พร้อมกัน</h4><pre>e|--0--|
+B|--0--|
+G|--0--|
+D|--2--|
+A|--2--|
+E|--0--|</pre><p>วางนิ้วให้ครบก่อนดีดลงผ่านสาย 6 ถึงสาย 1 ฟังว่าทุกสายดังเท่ากัน ไม่มีสายบอดหรือเสียงสั่นจากนิ้วที่แตะสายผิด</p></div>
+<div class="tab-tip-grid" style="margin-top:12px"><div class="tab-tip"><b>เช็กลิสต์ก่อนจบ</b>อ่านสายถูก · กดเฟรตถูก · รู้ว่าเล่นพร้อมกันหรือทีละตัว · คุมจังหวะ · เสียงสะอาด</div><div class="tab-tip"><b>ถ้าเล่นไม่ตรงเพลง</b>ตรวจ tuning, capo, tempo, การนับห้อง และดูว่า TAB เริ่มตรงจุดเดียวกับเสียงเพลงหรือไม่</div></div>
+<p class="tab-footer">จำไว้: อ่านให้ถูกก่อน เล่นให้ชัดก่อน แล้วจึงเล่นให้เร็ว ความแม่นยำสำคัญกว่าความเร็วเสมอ</p>
+</div>
+</div></div></main>
 <script>
 // Lock page scrolling while any popup is open (including iOS Safari)
 let modalScrollY=0,modalLockCount=0;function lockPageScroll(){if(modalLockCount++>0)return;modalScrollY=window.scrollY||window.pageYOffset||0;document.body.dataset.modalScrollY=String(modalScrollY);document.body.style.position='fixed';document.body.style.top='-'+modalScrollY+'px';document.body.style.left='0';document.body.style.right='0';document.body.style.width='100%';document.body.style.overflow='hidden';document.documentElement.classList.add('modal-scroll-locked')}function unlockPageScroll(){if(modalLockCount<=0)return;modalLockCount--;if(modalLockCount>0)return;document.body.style.position='';document.body.style.top='';document.body.style.left='';document.body.style.right='';document.body.style.width='';document.body.style.overflow='';delete document.body.dataset.modalScrollY;document.documentElement.classList.remove('modal-scroll-locked');window.scrollTo({top:0,left:0,behavior:'instant'});modalScrollY=0}
