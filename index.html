@@ -178,8 +178,32 @@ body[data-theme="light"] .hint{color:#52647b!important}
 .tab-score pre{line-height:1.9;tab-size:2}
 .tab-tip-grid{align-items:stretch}
 @media(max-width:560px){.tab-card{max-height:94dvh;padding:13px}.tab-titlebar{margin:-13px -13px 12px;padding:14px 52px 14px 13px}.tab-tabs{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.tab-tab{min-height:40px;font-size:10px;padding:8px 2px}.tab-score,.tab-legend{padding:11px}.tab-score pre{font-size:10px;line-height:1.85}.tab-neck{padding:8px}.tab-neck svg{min-width:0}.tab-tip{padding:11px;font-size:12px}}
+
+/* Light theme purple accent system */
+body[data-theme="light"]{--lime:#7c3aed;--purple:#7c3aed}
+body[data-theme="light"] .logo,body[data-theme="light"] .btn{background:#7c3aed;color:#fff}
+body[data-theme="light"] .eyebrow,body[data-theme="light"] .footer b,body[data-theme="light"] .bpm{color:#6d28d9}
+body[data-theme="light"] .glow-dot{background:#8b5cf6;box-shadow:0 0 5px #8b5cf6,0 0 12px #8b5cf6,0 0 22px #8b5cf6}
+body[data-theme="light"] .keydot{background:#7c3aed}
+body[data-theme="light"] .dot.root{background:#7c3aed;color:#fff;border-color:#6d28d9}
+body[data-theme="light"] .mini.active{background:#f3e8ff;border-color:#8b5cf6;color:#4c1d95}
+body[data-theme="light"] .pill{background:#f3e8ff;color:#6d28d9;border-color:#d8b4fe}
+body[data-theme="light"] .tab-launch{background:linear-gradient(120deg,#6d28d9,#4c1d95);border-color:#8b5cf6}
+body[data-theme="light"] .key-chords-panel{background:linear-gradient(145deg,#f3e8ff,#faf5ff);color:#4c1d95;border-color:#d8b4fe}
+body[data-theme="light"] .key-chord{border-color:#d8b4fe;color:#4c1d95}
+body[data-theme="light"] .key-chord.available{border-color:#7c3aed;box-shadow:inset 0 0 0 1px #7c3aed}
+body[data-theme="light"] .key-chord small,body[data-theme="light"] .key-hint{color:#6b5a83}
+body[data-theme="light"] .tab-titlebar,body[data-theme="light"] .tab-tab.active{background:#6d28d9;color:#fff}
+body[data-theme="light"] .tab-tab.active{border-color:#6d28d9}
+body[data-theme="light"] .range{accent-color:#7c3aed}
+.lang-switch{display:inline-flex;align-items:center;padding:3px;border:1px solid var(--line);border-radius:99px;background:var(--panel);gap:2px}
+.lang-switch button{border:0;border-radius:99px;background:transparent;color:var(--muted);font-size:11px;font-weight:900;padding:6px 9px;min-width:34px}
+.lang-switch button.active{background:var(--purple);color:#fff}
+body[data-theme="light"] .lang-switch{border-color:#d8b4fe}
+body[data-theme="light"] .lang-switch button.active{background:#7c3aed;color:#fff}
+@media(max-width:390px){.lang-switch button{padding:6px 7px;min-width:30px}.top-tools{gap:4px}}
 </style></head><body><main class="wrap">
-<header class="top"><div class="brand"><div class="logo">♫</div><div>GUITAR LAB<small>LEARN • PLAY • CREATE</small></div></div><div class="top-tools"><span class="glow-dot" title="GuitarLab พร้อมใช้งาน"></span><label class="theme-label" for="themeSelect">ธีม</label><select id="themeSelect" aria-label="เลือกธีม"><option value="light">สว่าง</option><option value="dark">มืด</option></select></div></header>
+<header class="top"><div class="brand"><div class="logo">♫</div><div>GUITAR LAB<small>LEARN • PLAY • CREATE</small></div></div><div class="top-tools"><span class="glow-dot" title="GuitarLab พร้อมใช้งาน"></span><label class="theme-label" for="themeSelect">ธีม</label><select id="themeSelect" aria-label="เลือกธีม"><option value="light">สว่าง</option><option value="dark">มืด</option></select><div class="lang-switch" role="group" aria-label="Language"><button type="button" data-lang="th" class="active" aria-pressed="true">TH</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div></div></header>
 <section class="hero"><div class="eyebrow">YOUR GUITAR JOURNEY STARTS HERE</div><h1>ฝึกกีตาร์ให้เป็น<br><span style="color:var(--lime)">เล่นได้อย่างมั่นใจ</span></h1><p>เรียนรู้โน้ต คอร์ด สเกล และจังหวะ ผ่านคอกีตาร์แบบโต้ตอบ พร้อมบทเรียนที่ทำตามได้ทีละขั้น</p><div class="actions"><a class="btn" href="#fret">เริ่มฝึกคอกีตาร์</a><a class="btn alt" href="#lessons">ดูบทเรียน</a></div></section>
 <nav class="nav"><a href="#fret">คอกีตาร์</a><a href="#chords">คอร์ด</a><a href="#tab-reading">อ่าน TAB</a><a href="#lessons">บทเรียน</a><a href="#videos">วิดีโอ</a><a href="#practice">ฝึกจังหวะ</a><a href="#feedback">คำติชม</a></nav>
 <section id="tab-reading" class="section"><div class="head"><div><h2>📖 การอ่าน TAB กีตาร์</h2><p>เรียนรู้การอ่านแท็บผ่านตัวอย่างและภาพประกอบ</p></div></div><button type="button" class="tab-launch" id="openTabGuide"><span><strong>🎸 แตะเพื่อเรียนรู้การอ่าน TAB</strong><small>ดูตัวอย่าง 6 สาย · ความหมายตัวเลข · วิธีเล่นทีละขั้น</small></span><span class="tab-icon">➜</span></button></section><section id="fret" class="section"><div class="head"><div><h2>🎸 คอกีตาร์ Interactive</h2><p>แตะจุดบนคอกีตาร์เพื่อดูชื่อโน้ต สาย และช่อง</p></div></div><div class="panel"><div class="controls"><div class="field"><label>คีย์ (Root)</label><select id="key"></select><button type="button" class="btn alt" id="openKeyExplorer" style="width:100%;margin-top:7px;padding:9px;font-size:12px">♫ ดูโน้ตและคอร์ดในคีย์นี้</button></div><div class="field"><label>สเกล</label><select id="scale"><optgroup label="สเกลหลัก"><option value="0,2,4,5,7,9,11">Major / Ionian</option><option value="0,2,3,5,7,8,10">Natural Minor / Aeolian</option><option value="0,2,3,5,7,8,11">Harmonic Minor</option><option value="0,2,3,5,7,9,11">Melodic Minor</option><option value="0,2,4,7,9">Major Pentatonic</option><option value="0,3,5,7,10">Minor Pentatonic</option><option value="0,3,5,6,7,10">Minor Blues</option><option value="0,2,3,4,7,9">Major Blues</option></optgroup><optgroup label="Church Modes"><option value="0,2,3,5,7,9,10">Dorian</option><option value="0,1,3,5,7,8,10">Phrygian</option><option value="0,2,4,6,7,9,11">Lydian</option><option value="0,2,4,5,7,9,10">Mixolydian</option><option value="0,1,3,5,6,8,10">Locrian</option></optgroup><optgroup label="สเกลเสริม"><option value="0,1,2,3,4,5,6,7,8,9,10,11">Chromatic</option><option value="0,2,4,6,8,10">Whole Tone</option><option value="0,2,3,5,6,8,9,11">Diminished Whole-Half</option><option value="0,1,3,4,6,7,9,10">Diminished Half-Whole</option><option value="0,1,4,5,7,8,11">Phrygian Dominant</option><option value="0,1,4,5,7,8,10">Double Harmonic Major</option><option value="0,2,4,5,6,7,9,10">Dominant Bebop</option><option value="0,2,4,5,7,8,9,11">Major Bebop</option></optgroup></select></div><div class="field"><label>แสดงตำแหน่ง</label><select id="display"><option value="scale">โน้ตในสเกล</option><option value="all">โน้ตทั้งหมด</option></select></div></div><div class="fret-wrap"><div class="fret-head"><span>สาย 1 (E) → สาย 6 (E)</span><span>ช่อง 0–12</span></div><div id="board" class="fretboard"></div><div id="numbers" class="fretboard" style="margin-top:4px"></div></div><div class="legend"><span><i class="keydot"></i>Root / โน้ตหลัก</span><span><i class="keydot blue"></i>โน้ตในสเกล</span></div><div id="noteInfo" class="note-info">แตะจุดบนคอกีตาร์เพื่อดูรายละเอียดตำแหน่งนิ้ว</div></div></section>
@@ -400,4 +424,50 @@ const themeSelect=document.getElementById('themeSelect');if(themeSelect){const s
 (()=>{const modal=document.getElementById('metroInfoModal');if(!modal)return;const close=()=>{modal.classList.remove('open');modal.setAttribute('aria-hidden','true');unlockPageScroll()};document.getElementById('metroInfoOpen').addEventListener('click',()=>{lockPageScroll();modal.classList.add('open');modal.setAttribute('aria-hidden','false')});document.getElementById('metroInfoClose').addEventListener('click',close);document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('open'))close()})})();
 // Interactive TAB reading guide
 (()=>{const modal=document.getElementById('tabGuideModal');if(!modal)return;const close=()=>{if(modal.classList.contains('open')){modal.classList.remove('open');modal.setAttribute('aria-hidden','true');unlockPageScroll()}};document.getElementById('openTabGuide').addEventListener('click',()=>{lockPageScroll();modal.classList.add('open');modal.setAttribute('aria-hidden','false')});document.getElementById('tabGuideClose').addEventListener('click',close);modal.querySelectorAll('[data-tab]').forEach(btn=>btn.addEventListener('click',()=>{modal.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===btn));modal.querySelectorAll('.tab-pane').forEach(x=>x.classList.toggle('active',x.id===btn.dataset.tab))}));document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('open'))close()})})();
+
+/* TH / EN language switch */
+(()=> {
+ const btns=[...document.querySelectorAll('.lang-switch [data-lang]')];
+ if(!btns.length)return;
+ const translations={
+ 'ธีม':'Theme','สว่าง':'Light','มืด':'Dark','ฝึกกีตาร์ให้เป็น':'Master the guitar','เล่นได้อย่างมั่นใจ':'Play with confidence',
+ 'เรียนรู้โน้ต คอร์ด สเกล และจังหวะ ผ่านคอกีตาร์แบบโต้ตอบ พร้อมบทเรียนที่ทำตามได้ทีละขั้น':'Learn notes, chords, scales and rhythm with an interactive fretboard and step-by-step lessons.',
+ 'เริ่มฝึกคอกีตาร์':'Explore the fretboard','ดูบทเรียน':'View lessons','คอกีตาร์':'Fretboard','คอร์ด':'Chords','อ่าน TAB':'Read TAB','บทเรียน':'Lessons','วิดีโอ':'Videos','ฝึกจังหวะ':'Rhythm practice','คำติชม':'Feedback',
+ '📖 การอ่าน TAB กีตาร์':'📖 Guitar TAB Reading','เรียนรู้การอ่านแท็บผ่านตัวอย่างและภาพประกอบ':'Learn to read guitar tablature with examples and illustrations.',
+ '🎸 แตะเพื่อเรียนรู้การอ่าน TAB':'🎸 Learn to Read TAB','ดูตัวอย่าง 6 สาย · ความหมายตัวเลข · วิธีเล่นทีละขั้น':'6-string examples · fret numbers · step-by-step playing',
+ '🎸 คอกีตาร์ Interactive':'🎸 Interactive Fretboard','แตะจุดบนคอกีตาร์เพื่อดูชื่อโน้ต สาย และช่อง':'Tap a fret to see the note, string and fret number.',
+ 'คีย์ (Root)':'Key (Root)','♫ ดูโน้ตและคอร์ดในคีย์นี้':'♫ View notes and chords in this key','สเกล':'Scale','แสดงตำแหน่ง':'Display positions','โน้ตในสเกล':'Scale notes','โน้ตทั้งหมด':'All notes',
+ '🎼 คลังคอร์ดพื้นฐาน':'🎼 Chord Library','รวมคอร์ดเมเจอร์ ไมเนอร์ เซเว่น และคอร์ดเสริม เลือกเพื่อดูตำแหน่งนิ้ว':'Browse major, minor, seventh and suspended chords. Select a chord to view finger positions.',
+ 'หมวดหมู่คอร์ด':'Chord category','Major':'Major','Minor':'Minor','คอร์ดทั้งหมด':'All chords','📚 บทเรียนทีละขั้น':'📚 Step-by-step lessons','เริ่มจากพื้นฐาน แล้วค่อยเพิ่มความยาก':'Start with the basics, then build your skills.',
+ '▶ วิดีโอสอนกีตาร์':'▶ Guitar Lessons','แตะเพื่อเปิดผลการสอนที่เกี่ยวข้องบน YouTube':'Tap to find related tutorials on YouTube.',
+ '⏱ เมโทรนอมฝึกจังหวะ':'⏱ Rhythm Metronome','ตั้ง BPM แล้วกดเริ่มเพื่อฟังจังหวะ':'Set the BPM and press Start to hear the beat.','▶ เริ่ม':'▶ Start','■ หยุด':'■ Stop',
+ '💬 แนะนำ / คำติชม':'💬 Suggestions / Feedback','ส่งความคิดเห็นเพื่อช่วยพัฒนา GUITAR LAB':'Share your feedback to help improve GUITAR LAB.',
+ 'ชื่อ (ไม่บังคับ)':'Name (optional)','หัวข้อ':'Topic','ข้อเสนอแนะ':'Suggestion','แจ้งปัญหา':'Report a problem','ขอเพิ่มบทเรียน':'Request a lesson','ข้อความ':'Message','กดเพื่อส่ง':'Prepare email',
+ 'Made for guitar learners ·':'Made for guitar learners ·','สถิติผู้ชมรายวัน':'Daily visitor statistics','ผู้ชมเว็บไซต์วันนี้:':'Visitors today:','กำลังโหลด…':'Loading…','คน':'people',
+ '⏱ คู่มือการใช้งานเมโทรนอม':'⏱ Metronome Guide','🎸 คู่มืออ่าน TAB Guitar ฉบับละเอียด':'🎸 Complete Guitar TAB Guide',
+ 'เริ่มต้น':'Getting started','สายกีตาร์':'Guitar strings','ตัวเลข/เฟรต':'Numbers / frets','อ่านตัวอย่าง':'Read examples','เล่นพร้อมกัน':'Playing together','จังหวะ':'Rhythm','สัญลักษณ์':'Symbols','เทคนิค':'Techniques','แบบฝึกหัด':'Exercises',
+ 'แตะจุดบนคอกีตาร์เพื่อดูรายละเอียดตำแหน่งนิ้ว':'Tap a fretboard dot to see fingering details.',
+ 'ใช้ลูกศรซ้าย–ขวาเพื่อเปลี่ยนคีย์ · กด × เพื่อปิด':'Use left/right arrows to change key · press × to close',
+ 'กดลูกศรซ้าย–ขวาเพื่อเลื่อนดูคอร์ด · กด × เพื่อปิด':'Use left/right arrows to browse chords · press × to close'
+ };
+ const originals=new WeakMap();
+ const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+ const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
+ nodes.forEach(n=>{const v=n.nodeValue.trim();if(v&&translations[v])originals.set(n,v)});
+ const attrNodes=[...document.querySelectorAll('input,textarea,button,[aria-label],[title]')];
+ const attrs=['placeholder','aria-label','title'];
+ const originalAttrs=new WeakMap();
+ attrNodes.forEach(el=>attrs.forEach(a=>{if(el.hasAttribute(a)){const v=el.getAttribute(a);if(translations[v]){let m=originalAttrs.get(el);if(!m){m={};originalAttrs.set(el,m)}m[a]=v}}}));
+ function setLang(lang){
+   document.documentElement.lang=lang==='en'?'en':'th';
+   originals.forEach?.(()=>{});
+   nodes.forEach(n=>{const v=originals.get(n);if(v)n.nodeValue=lang==='en'?translations[v]:v});
+   attrNodes.forEach(el=>{const m=originalAttrs.get(el);if(m)attrs.forEach(a=>{if(m[a])el.setAttribute(a,lang==='en'?translations[m[a]]:m[a])})});
+   btns.forEach(b=>{const on=b.dataset.lang===lang;b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on))});
+   localStorage.setItem('guitarLabLanguage',lang);
+ }
+ const initial=localStorage.getItem('guitarLabLanguage')==='en'?'en':'th';
+ btns.forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lang)));
+ setLang(initial);
+})();
 </script></body></html>
