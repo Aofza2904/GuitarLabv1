@@ -291,6 +291,23 @@ body[data-theme="dark"] .key-modal-card .chord-close{
   color:#ffffff!important;
 }
 
+
+/* iOS Safari dark native select controls: render disclosure chevrons in white */
+body[data-theme="dark"] select,
+body[data-theme="dark"] .field select,
+body[data-theme="dark"] #themeSelect{
+  color:#ffffff!important;
+  background-color:#0a1220!important;
+  color-scheme:dark;
+  -webkit-appearance:auto;
+  appearance:auto;
+}
+body[data-theme="dark"] select option,
+body[data-theme="dark"] select optgroup{
+  background:#0a1220;
+  color:#ffffff;
+}
+
 </style></head><body><main class="wrap">
 <header class="top"><div class="brand"><div class="logo">♫</div><div>GUITAR LAB<small>LEARN • PLAY • CREATE</small></div></div><div class="top-tools"><span class="glow-dot" title="GuitarLab พร้อมใช้งาน"></span><label class="theme-label" for="themeSelect">ธีม</label><select id="themeSelect" aria-label="เลือกธีม"><option value="light">สว่าง</option><option value="dark">มืด</option></select><div class="lang-switch" role="group" aria-label="Language"><button type="button" data-lang="th" class="active" aria-pressed="true">TH</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div></div></header>
 <section class="hero"><div class="eyebrow">YOUR GUITAR JOURNEY STARTS HERE</div><h1>ฝึกกีตาร์ให้เป็น<br><span style="color:var(--lime)">เล่นได้อย่างมั่นใจ</span></h1><p>เรียนรู้โน้ต คอร์ด สเกล และจังหวะ ผ่านคอกีตาร์แบบโต้ตอบ พร้อมบทเรียนที่ทำตามได้ทีละขั้น</p><div class="actions"><a class="btn" href="#fret">เริ่มฝึกคอกีตาร์</a><a class="btn alt" href="#lessons">ดูบทเรียน</a></div></section>
