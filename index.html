@@ -202,6 +202,68 @@ body[data-theme="light"] .range{accent-color:#7c3aed}
 body[data-theme="light"] .lang-switch{border-color:#d8b4fe}
 body[data-theme="light"] .lang-switch button.active{background:#7c3aed;color:#fff}
 @media(max-width:390px){.lang-switch button{padding:6px 7px;min-width:30px}.top-tools{gap:4px}}
+
+/* TAB guide: clean white surface with black, high-contrast text */
+.tab-card{
+  background:#ffffff!important;
+  color:#111111!important;
+  border-color:#d8c7f5!important;
+}
+.tab-card .tab-titlebar{
+  background:linear-gradient(110deg,#6d28d9,#7c3aed)!important;
+  color:#ffffff!important;
+}
+.tab-card .tab-tabs .tab-tab{
+  background:#ffffff!important;
+  color:#111111!important;
+  border:1px solid #ded3f4!important;
+}
+.tab-card .tab-tabs .tab-tab.active{
+  background:#6d28d9!important;
+  color:#ffffff!important;
+  border-color:#6d28d9!important;
+}
+.tab-card .tab-intro,
+.tab-card .tab-score,
+.tab-card .tab-legend,
+.tab-card .tab-tips,
+.tab-card .tab-tip,
+.tab-card .tab-neck{
+  background:#ffffff!important;
+  color:#111111!important;
+  border:1px solid #e2e2e8!important;
+}
+.tab-card .tab-intro *,
+.tab-card .tab-score *,
+.tab-card .tab-legend *,
+.tab-card .tab-tips *,
+.tab-card .tab-tip *,
+.tab-card .tab-footer{
+  color:#111111!important;
+}
+.tab-card .tab-score h4,
+.tab-card .tab-legend h4,
+.tab-card .tab-tips h4,
+.tab-card .tab-tip b{
+  color:#111111!important;
+}
+.tab-card .tab-score pre,
+.tab-card .tab-legend pre{
+  background:#ffffff!important;
+  color:#111111!important;
+  border:1px solid #dedee5!important;
+}
+.tab-card .tab-number{
+  background:#f1eafe!important;
+  color:#4c1d95!important;
+}
+.tab-card .tab-neck svg text{fill:#111111}
+.tab-card .tab-neck svg line{stroke:#555555}
+body[data-theme="dark"] .tab-card{
+  background:#ffffff!important;
+  color:#111111!important;
+}
+
 </style></head><body><main class="wrap">
 <header class="top"><div class="brand"><div class="logo">♫</div><div>GUITAR LAB<small>LEARN • PLAY • CREATE</small></div></div><div class="top-tools"><span class="glow-dot" title="GuitarLab พร้อมใช้งาน"></span><label class="theme-label" for="themeSelect">ธีม</label><select id="themeSelect" aria-label="เลือกธีม"><option value="light">สว่าง</option><option value="dark">มืด</option></select><div class="lang-switch" role="group" aria-label="Language"><button type="button" data-lang="th" class="active" aria-pressed="true">TH</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div></div></header>
 <section class="hero"><div class="eyebrow">YOUR GUITAR JOURNEY STARTS HERE</div><h1>ฝึกกีตาร์ให้เป็น<br><span style="color:var(--lime)">เล่นได้อย่างมั่นใจ</span></h1><p>เรียนรู้โน้ต คอร์ด สเกล และจังหวะ ผ่านคอกีตาร์แบบโต้ตอบ พร้อมบทเรียนที่ทำตามได้ทีละขั้น</p><div class="actions"><a class="btn" href="#fret">เริ่มฝึกคอกีตาร์</a><a class="btn alt" href="#lessons">ดูบทเรียน</a></div></section>
