@@ -52,7 +52,77 @@ body[data-theme="light"] #themeSelect option{background:#fff;color:#172338}
 .chord-modal{position:fixed;inset:0;z-index:1000;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(2,7,15,.78);contain:layout paint}.chord-modal.open{display:flex;animation:chordFadeIn .12s ease-out}@keyframes chordFadeIn{from{opacity:0}to{opacity:1}}.chord-modal-card{position:relative;width:min(100%,560px);max-height:min(82vh,650px);overflow:auto;padding:24px 64px;border:1px solid var(--line);border-radius:22px;background:var(--panel);color:var(--text);box-shadow:0 24px 80px #0008}.chord-modal-card h3{font-size:24px;margin:8px 42px 16px 0}.chord-close{position:absolute;right:13px;top:12px;width:38px;height:38px;border:1px solid var(--line);border-radius:50%;background:transparent;color:var(--text);font-size:26px;line-height:1;z-index:2}.chord-modal-content{display:flex;align-items:center;gap:18px;min-height:190px}.chord-modal-content .diagram{width:160px;height:170px;max-width:44%;flex-shrink:0}.chord-help{margin:18px 0 0;color:var(--muted);font-size:12px;text-align:center}.chord-nav{position:absolute;top:50%;transform:translateY(-25%);width:42px;height:42px;border:0;border-radius:50%;background:linear-gradient(145deg,#1685ff,#0756d9);color:#fff;font-size:28px;line-height:1;display:grid;place-items:center;box-shadow:0 5px 16px #0875ff55;cursor:pointer;z-index:1;transition:transform .12s,filter .12s}.chord-nav:active{transform:translateY(-25%) scale(.92)}.chord-prev{left:12px}.chord-next{right:12px}.chord-nav:focus-visible,.chord-close:focus-visible{outline:3px solid var(--lime);outline-offset:3px}@media(max-width:420px){.chord-modal-card{padding:20px 48px}.chord-modal-content{gap:8px;min-height:160px}.chord-modal-content .diagram{width:120px;height:145px;max-width:48%}.chord-modal-content .steps{font-size:12px}.chord-nav{width:34px;height:34px;font-size:23px}.chord-prev{left:7px}.chord-next{right:7px}}.key-modal-card{position:relative;width:min(100%,680px);max-height:min(88vh,760px);overflow:auto;padding:24px 62px;border:1px solid var(--line);border-radius:22px;background:var(--panel);color:var(--text);box-shadow:0 24px 80px #0008}.key-modal-card h3{font-size:25px;margin:8px 38px 18px 0}.key-overview{display:grid;grid-template-columns:150px 1fr;gap:10px}.key-root-card,.key-notes-card,.key-chords-panel,.key-summary{border:1px solid var(--line);border-radius:16px;padding:14px}.key-root-card{display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(145deg,#dceaff,#eef5ff);color:#15356a}.key-root-card small{font-size:12px}.key-root-card strong{font-size:52px;line-height:1.15}.key-root-card span{font-weight:700}.key-notes-card{background:linear-gradient(145deg,#f1f6ff,#fff8ee);color:#1c3152}.key-notes-card>b{display:block;margin-bottom:12px}.key-note-list{display:flex;flex-wrap:wrap;gap:7px}.key-note{display:grid;place-items:center;min-width:39px;height:39px;padding:0 8px;border-radius:50px;background:#d9eaff;color:#1454ad;font-weight:900}.key-chords-panel{margin-top:12px;background:linear-gradient(145deg,#e9f9e8,#f7fff5);color:#183b27}.key-chords-panel h4{margin:0 0 12px;font-size:17px}.key-chord-list{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px}.key-chord{border:1px solid #c8dfcd;border-radius:12px;background:#fff;color:#183b27;padding:10px 4px;text-align:center;min-width:0}.key-chord strong{display:block;font-size:18px}.key-chord small{display:block;font-size:10px;color:#587464;margin-top:3px}.key-chord.available{border-color:#2584e8;box-shadow:inset 0 0 0 1px #2584e8}.key-chord:active{transform:scale(.97)}.key-hint{font-size:11px;color:#587464;margin:10px 0 0}.key-summary{margin-top:12px;background:linear-gradient(120deg,#e6ebff,#f0f2ff);color:#20376c;font-size:13px;line-height:1.7}.key-modal-card .chord-help{margin-bottom:0}@media(max-width:560px){.key-modal-card{padding:20px 45px}.key-modal-card h3{font-size:21px}.key-overview{grid-template-columns:1fr}.key-root-card{min-height:105px}.key-root-card strong{font-size:42px}.key-chord-list{grid-template-columns:repeat(4,minmax(0,1fr))}.key-chord{padding:8px 3px}.key-chord strong{font-size:16px}.key-note{min-width:34px;height:34px;font-size:13px}.key-modal-card .chord-nav{width:32px;height:32px}.key-modal-card .chord-prev{left:5px}.key-modal-card .chord-next{right:5px}}
 /* TAB reading lesson */
 .tab-launch{width:100%;margin-top:10px;padding:15px;border:1px solid #3b6ea8;border-radius:16px;background:linear-gradient(120deg,#102f58,#15243b);color:#edf6ff;text-align:left;display:flex;align-items:center;justify-content:space-between;gap:12px}.tab-launch strong{display:block;font-size:16px}.tab-launch small{display:block;color:#b8cce7;margin-top:4px}.tab-launch .tab-icon{font-size:30px}.tab-modal{position:fixed;inset:0;z-index:1200;display:none;align-items:center;justify-content:center;padding:14px;background:#020711d9}.tab-modal.open{display:flex;animation:chordFadeIn .14s ease-out}.tab-card{width:min(100%,760px);max-height:90vh;overflow:auto;position:relative;padding:22px;border:1px solid #8bbcff;border-radius:22px;background:linear-gradient(145deg,#f8fbff,#eaf1ff);color:#14284b;box-shadow:0 24px 90px #0009}.tab-titlebar{margin:-22px -22px 14px;padding:16px 60px 16px 20px;background:linear-gradient(110deg,#0877ff,#0755d5);color:#fff;font-size:clamp(19px,4vw,28px);font-weight:900}.tab-close{position:absolute;right:12px;top:10px;width:38px;height:38px;border:0;border-radius:50%;background:#ffffff25;color:#fff;font-size:27px}.tab-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:12px}.tab-tab{border:0;border-radius:11px;padding:11px 6px;background:#dce8fc;color:#18315d;font-weight:800}.tab-tab.active{background:#0869ed;color:#fff}.tab-pane{display:none}.tab-pane.active{display:block}.tab-intro{padding:13px;border-radius:14px;background:#dce9ff;color:#1c3768;text-align:center;line-height:1.6;margin-bottom:12px}.tab-example-layout{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(180px,.8fr);gap:12px}.tab-score,.tab-legend,.tab-tips{padding:14px;border:1px solid #c6d8f6;border-radius:15px;background:#fff}.tab-score h4,.tab-legend h4,.tab-tips h4{margin:0 0 10px;color:#1455b2}.tab-score pre{margin:0;overflow:auto;padding:13px;border-radius:10px;background:#101b2e;color:#e9f3ff;font:700 13px/1.8 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre}.tab-legend p,.tab-tips p{font-size:13px;line-height:1.65;margin:7px 0;color:#31445f}.tab-neck{margin-top:12px;padding:12px;border-radius:14px;background:linear-gradient(90deg,#dbe7f8,#f4f8ff)}.tab-neck svg{width:100%;height:auto;display:block}.tab-number{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 6px;border-radius:7px;background:#e5efff;color:#0758c7;font-weight:900}.tab-tip-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.tab-tip{padding:14px;border-radius:13px;background:#fff;border:1px solid #cbdcf5;color:#263d61;font-size:13px;line-height:1.6}.tab-tip b{display:block;color:#1260c9;margin-bottom:4px}.tab-footer{margin-top:12px;text-align:center;color:#587095;font-size:11px}@media(max-width:560px){.tab-card{padding:15px}.tab-titlebar{margin:-15px -15px 12px;padding:15px 54px 15px 14px}.tab-example-layout{grid-template-columns:1fr}.tab-tabs{gap:5px}.tab-tab{font-size:11px;padding:10px 3px}.tab-score pre{font-size:11px}.tab-tip-grid{grid-template-columns:1fr}}
-.metro-info-btn{width:34px;height:34px;flex:none;border:1px solid #78baff;border-radius:50%;background:#e6f1ff;color:#075ac8;font-weight:900;font-family:Georgia,serif;font-style:italic;font-size:20px;line-height:1;box-shadow:0 2px 8px #0875ff22}.metro-info-btn:active{transform:scale(.94)}.metro-info-btn:focus-visible{outline:3px solid var(--lime);outline-offset:3px}.tab-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:560px){.tab-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}}.modal-scroll-locked{overflow:hidden!important;overscroll-behavior:none}.tab-modal,.chord-modal{overscroll-behavior:contain;touch-action:pan-y}.tab-card,.chord-modal-card,.key-modal-card{overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y}</style></head><body><main class="wrap">
+.metro-info-btn{width:34px;height:34px;flex:none;border:1px solid #78baff;border-radius:50%;background:#e6f1ff;color:#075ac8;font-weight:900;font-family:Georgia,serif;font-style:italic;font-size:20px;line-height:1;box-shadow:0 2px 8px #0875ff22}.metro-info-btn:active{transform:scale(.94)}.metro-info-btn:focus-visible{outline:3px solid var(--lime);outline-offset:3px}.tab-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:560px){.tab-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}}.modal-scroll-locked{overflow:hidden!important;overscroll-behavior:none}.tab-modal,.chord-modal{overscroll-behavior:contain;touch-action:pan-y}.tab-card,.chord-modal-card,.key-modal-card{overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y}
+/* iPhone modal sizing and lesson-card readability */
+.tab-modal{
+  padding: max(10px, env(safe-area-inset-top)) 12px max(10px, env(safe-area-inset-bottom));
+  align-items:center;
+  overflow:hidden;
+}
+.tab-card{
+  width:min(100%,760px);
+  height:auto;
+  max-height: min(86vh, 760px);
+  max-height: min(86dvh, 760px);
+  overflow-y:auto;
+  overflow-x:hidden;
+  overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch;
+  touch-action:pan-y;
+  scrollbar-gutter:stable;
+}
+.tab-titlebar{position:relative;flex:none}
+.tab-card .tab-tabs{flex:none}
+.tab-card .tab-pane.active{min-height:0}
+.tab-card .tab-tip-grid,.tab-card .tab-score,.tab-card .tab-tip{min-width:0}
+.lesson{align-items:stretch;gap:14px}
+.lesson>.panel{
+  min-width:0;
+  padding:17px;
+  border-top:3px solid var(--blue);
+  box-shadow:0 8px 22px #00000012;
+}
+.lesson>.panel:nth-child(2){border-top-color:var(--purple)}
+.lesson>.panel:nth-child(3){border-top-color:#56c99a}
+.lesson>.panel:nth-child(4){border-top-color:var(--lime)}
+.lesson .eyebrow{
+  display:inline-flex;
+  align-items:center;
+  padding:5px 9px;
+  border:1px solid var(--line);
+  border-radius:99px;
+  background:#1b2b40;
+  color:var(--lime);
+  font-size:10px;
+  letter-spacing:1.2px;
+}
+.lesson .panel h3{margin:12px 0 10px;font-size:17px;line-height:1.4}
+.lesson .steps{font-size:13px;line-height:1.85;overflow-wrap:anywhere}
+.lesson .steps b{display:inline-block;margin-top:5px}
+@media(max-width:650px){
+  .tab-modal{padding: max(8px,env(safe-area-inset-top)) 9px max(8px,env(safe-area-inset-bottom))}
+  .tab-card{
+    width:100%;
+    max-height: min(84vh, 720px);
+    max-height: min(84dvh, 720px);
+    border-radius:18px;
+    padding:15px;
+  }
+  .tab-titlebar{margin:-15px -15px 12px;padding:14px 54px 14px 14px;font-size:20px}
+  .tab-card .tab-intro{font-size:13px;line-height:1.65;padding:11px}
+  .tab-card .tab-score,.tab-card .tab-legend,.tab-card .tab-tips{padding:11px}
+  .tab-card .tab-tip{padding:12px}
+  .lesson{gap:11px}
+  .lesson>.panel{padding:15px;border-radius:15px}
+  .lesson .panel h3{font-size:16px;margin:10px 0 8px}
+  .lesson .steps{font-size:13px;line-height:1.8}
+}
+@media(max-height:560px){
+  .tab-card{max-height:calc(100dvh - 16px);padding:12px}
+  .tab-titlebar{margin:-12px -12px 10px;padding:11px 52px 11px 12px}
+}
+
+</style></head><body><main class="wrap">
 <header class="top"><div class="brand"><div class="logo">♫</div><div>GUITAR LAB<small>LEARN • PLAY • CREATE</small></div></div><div class="top-tools"><span class="glow-dot" title="GuitarLab พร้อมใช้งาน"></span><label class="theme-label" for="themeSelect">ธีม</label><select id="themeSelect" aria-label="เลือกธีม"><option value="light">สว่าง</option><option value="dark">มืด</option></select></div></header>
 <section class="hero"><div class="eyebrow">YOUR GUITAR JOURNEY STARTS HERE</div><h1>ฝึกกีตาร์ให้เป็น<br><span style="color:var(--lime)">เล่นได้อย่างมั่นใจ</span></h1><p>เรียนรู้โน้ต คอร์ด สเกล และจังหวะ ผ่านคอกีตาร์แบบโต้ตอบ พร้อมบทเรียนที่ทำตามได้ทีละขั้น</p><div class="actions"><a class="btn" href="#fret">เริ่มฝึกคอกีตาร์</a><a class="btn alt" href="#lessons">ดูบทเรียน</a></div></section>
 <nav class="nav"><a href="#fret">คอกีตาร์</a><a href="#chords">คอร์ด</a><a href="#tab-reading">อ่าน TAB</a><a href="#lessons">บทเรียน</a><a href="#videos">วิดีโอ</a><a href="#practice">ฝึกจังหวะ</a><a href="#feedback">คำติชม</a></nav>
