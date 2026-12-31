@@ -583,7 +583,17 @@ const themeSelect=document.getElementById('themeSelect');if(themeSelect){const s
     sid=(crypto.randomUUID?crypto.randomUUID():Math.random().toString(36).slice(2)+Date.now());
     sessionStorage.setItem('guitarLabPresenceId',sid);
   }
-  let heartbeatTimer=null,statsTimer=null,heartbeatBusy=false,statsBusy=false;
+  // Count every site entry as a visitor, whether they browse or actively study.
+  // Keep a stable anonymous browser ID; the database counts it once per Bangkok day.
+  let visitorId='';
+  try{
+    visitorId=localStorage.getItem('guitarLabVisitorId')||'';
+    if(!visitorId){
+      visitorId=(crypto.randomUUID?crypto.randomUUID():Math.random().toString(36).slice(2)+Date.now());
+      localStorage.setItem('guitarLabVisitorId',visitorId);
+    }
+  }catch(e){visitorId=sid}
+  let heartbeatTimer=null,statsTimer=null,heartbeatBusy=false,statsBusy=false,visitBusy=false;
   const setOnline=n=>{if(badge.lastElementChild)badge.lastElementChild.textContent='ออนไลน์ขณะนี้ '+n+' คน'};
   const renderStats=d=>{
     const randomEl=document.getElementById('randomVisitors');
@@ -609,6 +619,17 @@ const themeSelect=document.getElementById('themeSelect');if(themeSelect){const s
     catch(e){const t=document.getElementById('todayVisitors'),l=document.getElementById('dailyList');if(t&&!t.textContent)t.textContent='—';if(l&&!l.textContent)l.textContent='สถิติจะอัปเดตเมื่อเซิร์ฟเวอร์พร้อม'}
     finally{statsBusy=false}
   };
+  const registerVisit=async()=>{
+    if(visitBusy||document.hidden)return;
+    visitBusy=true;
+    try{
+      const r=await request(API+'/visit',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({sid:visitorId}),cache:'no-store'},7000);
+      if(!r.ok)throw Error('visit');
+      renderStats(await r.json());
+    }catch(e){
+      // Heartbeat and normal stats still run if visit counting is temporarily unavailable.
+    }finally{visitBusy=false}
+  };
   const ping=async()=>{
     if(heartbeatBusy||document.hidden)return;
     heartbeatBusy=true;
@@ -622,7 +643,7 @@ const themeSelect=document.getElementById('themeSelect');if(themeSelect){const s
   };
   const start=()=>{
     if(heartbeatTimer||document.hidden)return;
-    ping();loadStats();
+    registerVisit();ping();loadStats();
     heartbeatTimer=setInterval(ping,25000);
     statsTimer=setInterval(loadStats,120000);
   };
