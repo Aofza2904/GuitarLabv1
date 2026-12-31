@@ -724,12 +724,13 @@ const themeSelect=document.getElementById('themeSelect');if(themeSelect){const s
 (()=>{const btn=document.getElementById('backToTop');if(!btn)return;let ticking=false;const update=()=>{btn.classList.toggle('visible',(window.scrollY||document.documentElement.scrollTop)>320);ticking=false};window.addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(update)}},{passive:true});btn.addEventListener('click',()=>window.scrollTo({top:0,left:0,behavior:'smooth'}));update()})();
 </script>
 <script>
-/* Version check for the installed Home Screen app. iOS does not allow a webpage to force-quit its host app. */
+/* Version check for the installed Home Screen app. iOS does not permit force-quitting the host app. */
 (()=> {
-  const BUILD_VERSION='2027.01.01.4';
+  const BUILD_VERSION='2027.01.01.7';
   const KEY='guitarLabInstalledBuildVersion';
   const standalone=window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone===true;
   if(!standalone)return;
+
   const overlay=document.createElement('div');
   overlay.id='guitarLabUpdateOverlay';
   overlay.setAttribute('role','dialog');
@@ -737,34 +738,39 @@ const themeSelect=document.getElementById('themeSelect');if(themeSelect){const s
   overlay.setAttribute('aria-live','polite');
   overlay.innerHTML='<div id="guitarLabUpdateCard"><div id="guitarLabUpdateTitle">กำลังอัปเดต</div><p id="guitarLabUpdateMessage">โปรดรอสักครู่…</p><div id="guitarLabUpdateDots" aria-hidden="true"><i></i><i></i><i></i></div><div id="guitarLabUpdateCheck" aria-hidden="true">✓</div></div>';
   document.body.appendChild(overlay);
+
   let showing=false;
+  let completed=false;
   const showUpdate=()=>{
     if(showing)return;
     showing=true;
     overlay.classList.add('show');
     window.setTimeout(()=>{
-      document.getElementById('guitarLabUpdateTitle').textContent='อัปเดตเสร็จแล้ว';
+      document.getElementById('guitarLabUpdateTitle').textContent='อัปเดตเสร็จสิ้น!';
       document.getElementById('guitarLabUpdateMessage').textContent='กรุณาปิดแอป แล้วเปิดแอปอีกครั้ง เพื่อใช้งานเวอร์ชันล่าสุด';
       overlay.classList.add('done');
-    },1700);
+      completed=true;
+      try{localStorage.setItem(KEY,BUILD_VERSION)}catch(_){}
+    },1800);
   };
-  const saved=localStorage.getItem(KEY);
-  if(saved!==BUILD_VERSION){
-    showUpdate();
-    localStorage.setItem(KEY,BUILD_VERSION);
-  }
+
+  let saved='';
+  try{saved=localStorage.getItem(KEY)||''}catch(_){}
+  if(saved!==BUILD_VERSION)showUpdate();
+
   const checkServerVersion=async()=>{
     if(showing||document.hidden)return;
     try{
       const response=await fetch('/version.json?check='+Date.now(),{cache:'no-store'});
       if(!response.ok)return;
       const data=await response.json();
-      if(data.version&&data.version!==BUILD_VERSION){
-        showUpdate();
-        localStorage.setItem(KEY,data.version);
-      }
+      if(data.version && data.version!==BUILD_VERSION)showUpdate();
     }catch(_){}
   };
-  // Check frequently while the installed app is open, and immediately when it returns to foreground.\n  checkServerVersion();\n  window.setInterval(checkServerVersion,5000);\n  window.addEventListener('focus',checkServerVersion);\n  document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkServerVersion()});
-})();
-</script></body></html>
+
+  checkServerVersion();
+  window.setInterval(checkServerVersion,30000);
+  window.addEventListener('focus',checkServerVersion);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkServerVersion()});
+  window.addEventListener('pageshow',checkServerVersion);
+})();</script></body></html>
