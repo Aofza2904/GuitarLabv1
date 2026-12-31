@@ -40,6 +40,13 @@ body[data-theme="light"] #dailyStats div[style*="border-bottom"]{border-color:#d
 body[data-theme="dark"] #onlineBadge,body[data-theme="dark"] #dailyStats{background:#101a29!important;border-color:#29394f!important;color:#edf4ff!important}
 body[data-theme="dark"] #dailyStats div,body[data-theme="dark"] #dailyStats span{color:inherit}
 body[data-theme="dark"] #dailyStats div[style*="border-bottom"]{border-color:#29394f!important}
+
+/* Theme selector contrast fixes */
+body[data-theme="original"] #themeSelect{background:#111a2a!important;color:#edf4ff!important;border-color:#47612d!important;color-scheme:dark}
+body[data-theme="light"] #themeSelect{background:#ffffff!important;color:#172338!important;border-color:#cbd6e4!important;color-scheme:light}
+body[data-theme="dark"] #themeSelect{background:#0d1420!important;color:#edf4ff!important;border-color:#3b506c!important;color-scheme:dark}
+#themeSelect option{background:#111a2a;color:#edf4ff}
+body[data-theme="light"] #themeSelect option{background:#fff;color:#172338}
 </style></head><body><main class="wrap">
 <header class="top"><div class="brand"><div class="logo">♫</div><div>GUITAR LAB<small>LEARN • PLAY • CREATE</small></div></div><div class="top-tools"><span class="glow-dot" title="GuitarLab พร้อมใช้งาน"></span><label class="theme-label" for="themeSelect">ธีม</label><select id="themeSelect" aria-label="เลือกธีม"><option value="original">ดั้งเดิม</option><option value="light">สว่าง</option><option value="dark">มืด</option></select></div></header>
 <section class="hero"><div class="eyebrow">YOUR GUITAR JOURNEY STARTS HERE</div><h1>ฝึกกีตาร์ให้เป็น<br><span style="color:var(--lime)">เล่นได้อย่างมั่นใจ</span></h1><p>เรียนรู้โน้ต คอร์ด สเกล และจังหวะ ผ่านคอกีตาร์แบบโต้ตอบ พร้อมบทเรียนที่ทำตามได้ทีละขั้น</p><div class="actions"><a class="btn" href="#fret">เริ่มฝึกคอกีตาร์</a><a class="btn alt" href="#lessons">ดูบทเรียน</a></div></section>
