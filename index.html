@@ -122,6 +122,49 @@ body[data-theme="light"] #themeSelect option{background:#fff;color:#172338}
   .tab-titlebar{margin:-12px -12px 10px;padding:11px 52px 11px 12px}
 }
 
+
+/* Light theme: enforce readable foreground/background contrast */
+body[data-theme="light"]{
+  color-scheme:light;
+  --text:#172338;
+  --muted:#52647b;
+  --line:#d5deea;
+}
+body[data-theme="light"] .eyebrow{color:#416b00}
+body[data-theme="light"] .steps b,
+body[data-theme="light"] .footer b{color:#416b00}
+body[data-theme="light"] .btn.alt{background:#e7edf5;color:#1c2c43;border-color:#cbd6e4}
+body[data-theme="light"] .pill{background:#edf7df;color:#416b00;border-color:#c4df9a}
+body[data-theme="light"] .note-info,
+body[data-theme="light"] .fret-wrap .note-info{background:#e5edf7!important;color:#263a55!important}
+body[data-theme="light"] .tab-score pre,
+body[data-theme="light"] .tab-legend pre{background:#101b2e!important;color:#f1f6ff!important}
+body[data-theme="light"] .tab-score,
+body[data-theme="light"] .tab-legend,
+body[data-theme="light"] .tab-tips,
+body[data-theme="light"] .tab-tip{background:#fff!important;color:#26364d!important;border-color:#cbd8e8!important}
+body[data-theme="light"] .tab-score h4,
+body[data-theme="light"] .tab-legend h4,
+body[data-theme="light"] .tab-tips h4,
+body[data-theme="light"] .tab-tip b{color:#1455a0!important}
+body[data-theme="light"] .tab-intro{background:#e4efff!important;color:#1c3768!important}
+body[data-theme="light"] .tab-titlebar{color:#fff!important}
+body[data-theme="light"] #onlineBadge,
+body[data-theme="light"] #dailyStats{background:#fff!important;color:#26364d!important;border-color:#d5deea!important}
+body[data-theme="light"] #onlineBadge *,
+body[data-theme="light"] #dailyStats *{color:#26364d!important}
+body[data-theme="light"] #dailyStats div[style*="background:#101b2b"],
+body[data-theme="light"] #dailyStats div[style*="background: #101b2b"]{background:#fff!important}
+body[data-theme="light"] .key-root-card{background:linear-gradient(145deg,#dceaff,#eef5ff)!important;color:#15356a!important}
+body[data-theme="light"] .key-notes-card{background:linear-gradient(145deg,#f1f6ff,#fff)!important;color:#1c3152!important}
+body[data-theme="light"] .key-chords-panel{background:linear-gradient(145deg,#e9f9e8,#f7fff5)!important;color:#183b27!important}
+body[data-theme="light"] .key-summary{background:#fff;color:#26364d}
+body[data-theme="light"] .chord-modal-card,
+body[data-theme="light"] .key-modal-card{background:#fff!important;color:#172338!important}
+body[data-theme="light"] .chord-modal-card .steps{color:#334155!important}
+body[data-theme="light"] .chord-help,
+body[data-theme="light"] .hint{color:#52647b!important}
+
 </style></head><body><main class="wrap">
 <header class="top"><div class="brand"><div class="logo">♫</div><div>GUITAR LAB<small>LEARN • PLAY • CREATE</small></div></div><div class="top-tools"><span class="glow-dot" title="GuitarLab พร้อมใช้งาน"></span><label class="theme-label" for="themeSelect">ธีม</label><select id="themeSelect" aria-label="เลือกธีม"><option value="light">สว่าง</option><option value="dark">มืด</option></select></div></header>
 <section class="hero"><div class="eyebrow">YOUR GUITAR JOURNEY STARTS HERE</div><h1>ฝึกกีตาร์ให้เป็น<br><span style="color:var(--lime)">เล่นได้อย่างมั่นใจ</span></h1><p>เรียนรู้โน้ต คอร์ด สเกล และจังหวะ ผ่านคอกีตาร์แบบโต้ตอบ พร้อมบทเรียนที่ทำตามได้ทีละขั้น</p><div class="actions"><a class="btn" href="#fret">เริ่มฝึกคอกีตาร์</a><a class="btn alt" href="#lessons">ดูบทเรียน</a></div></section>
