@@ -264,6 +264,33 @@ body[data-theme="dark"] .tab-card{
   color:#111111!important;
 }
 
+
+/* Dark theme contrast: text on dark surfaces should be clear white */
+body[data-theme="dark"] .panel,
+body[data-theme="dark"] .mini,
+body[data-theme="dark"] .video,
+body[data-theme="dark"] .chord-modal-card,
+body[data-theme="dark"] .key-modal-card{
+  color:#ffffff!important;
+}
+body[data-theme="dark"] .panel :is(h1,h2,h3,h4,p,label,strong,b,span,small),
+body[data-theme="dark"] .mini :is(strong,span),
+body[data-theme="dark"] .video :is(strong,small),
+body[data-theme="dark"] .chord-modal-card :is(h1,h2,h3,h4,p,span,strong,b,small),
+body[data-theme="dark"] .key-modal-card :is(h1,h2,h3,h4,p,span,strong,b,small),
+body[data-theme="dark"] .steps,
+body[data-theme="dark"] .hint,
+body[data-theme="dark"] .legend,
+body[data-theme="dark"] .chord-help,
+body[data-theme="dark"] .field label,
+body[data-theme="dark"] .note-info{
+  color:#ffffff!important;
+}
+body[data-theme="dark"] .chord-modal-card .chord-close,
+body[data-theme="dark"] .key-modal-card .chord-close{
+  color:#ffffff!important;
+}
+
 </style></head><body><main class="wrap">
 <header class="top"><div class="brand"><div class="logo">♫</div><div>GUITAR LAB<small>LEARN • PLAY • CREATE</small></div></div><div class="top-tools"><span class="glow-dot" title="GuitarLab พร้อมใช้งาน"></span><label class="theme-label" for="themeSelect">ธีม</label><select id="themeSelect" aria-label="เลือกธีม"><option value="light">สว่าง</option><option value="dark">มืด</option></select><div class="lang-switch" role="group" aria-label="Language"><button type="button" data-lang="th" class="active" aria-pressed="true">TH</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div></div></header>
 <section class="hero"><div class="eyebrow">YOUR GUITAR JOURNEY STARTS HERE</div><h1>ฝึกกีตาร์ให้เป็น<br><span style="color:var(--lime)">เล่นได้อย่างมั่นใจ</span></h1><p>เรียนรู้โน้ต คอร์ด สเกล และจังหวะ ผ่านคอกีตาร์แบบโต้ตอบ พร้อมบทเรียนที่ทำตามได้ทีละขั้น</p><div class="actions"><a class="btn" href="#fret">เริ่มฝึกคอกีตาร์</a><a class="btn alt" href="#lessons">ดูบทเรียน</a></div></section>
