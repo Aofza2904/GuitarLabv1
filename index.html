@@ -479,8 +479,66 @@ document.getElementById('chordFilter').onchange=renderChords;renderChords();
 let timer=null,audio=null,beat=0,bpm=document.getElementById('bpm'),metroBtn=document.getElementById('metro'),beatLabel=document.getElementById('beat');bpm.oninput=()=>{document.getElementById('bpmVal').textContent=bpm.value+' BPM'};function metroTick(){if(!audio||audio.state!=='running')return;beat=beat%4+1;const now=audio.currentTime,o=audio.createOscillator(),g=audio.createGain();o.type='sine';o.frequency.setValueAtTime(beat===1?1200:800,now);g.gain.setValueAtTime(0.0001,now);g.gain.exponentialRampToValueAtTime(beat===1?0.22:0.14,now+0.006);g.gain.exponentialRampToValueAtTime(0.0001,now+0.085);o.connect(g);g.connect(audio.destination);o.start(now);o.stop(now+0.09);beatLabel.textContent='จังหวะ '+beat+'/4'}function scheduleMetro(){if(!timer)return;metroTick();timer=setTimeout(scheduleMetro,60000/Number(bpm.value))}metroBtn.onclick=async()=>{if(timer){clearTimeout(timer);timer=null;metroBtn.textContent='▶ เริ่ม';beatLabel.textContent='หยุดแล้ว';return}const AC=window.AudioContext||window.webkitAudioContext;if(!AC){beatLabel.textContent='อุปกรณ์นี้ไม่รองรับระบบเสียง';return}try{audio=audio||new AC();if(audio.state!=='running')await audio.resume();if(audio.state!=='running')throw Error('audio locked');beat=0;timer=true;metroBtn.textContent='■ หยุด';scheduleMetro()}catch(err){timer=null;metroBtn.textContent='▶ เริ่ม';beatLabel.textContent='เปิดเสียงไม่สำเร็จ กรุณาปิดโหมดเงียบ/แตะเริ่มอีกครั้ง'}};document.getElementById('feedbackForm').onsubmit=e=>{e.preventDefault();const name=document.getElementById('sender').value.trim()||'ไม่ระบุ',topic=document.getElementById('topic').value,message=document.getElementById('message').value.trim(),btn=document.getElementById('feedbackSubmit'),status=document.getElementById('feedbackStatus');if(!message){status.hidden=false;status.textContent='กรุณาเขียนข้อความก่อนส่ง';status.style.color='#ff9b80';return}const subject='[GUITAR LAB] '+topic,body='ชื่อ: '+name+'\nหัวข้อ: '+topic+'\n\n'+message,mailto='mailto:Aofzamafia2904@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);btn.disabled=true;btn.innerHTML='กำลังเตรียมอีเมล <span class="send-dots" aria-label="กำลังโหลด"><i></i><i></i><i></i></span>';setTimeout(()=>{window.location.href=mailto;setTimeout(()=>{btn.disabled=false;btn.textContent='กดเพื่อส่ง'},700)},2000)};
 
 const themeSelect=document.getElementById('themeSelect');if(themeSelect){const savedTheme=localStorage.getItem('guitarLabTheme')==='dark'?'dark':'light';document.body.dataset.theme=savedTheme;themeSelect.value=savedTheme;themeSelect.addEventListener('change',()=>{document.body.dataset.theme=themeSelect.value;localStorage.setItem('guitarLabTheme',themeSelect.value)});}
-// Live online visitors: each open tab sends a heartbeat; inactive tabs expire automatically.
-(()=>{const API='https://guitar-lab-presence.onrender.com';const badge=document.getElementById('onlineBadge');if(!badge)return;let sid=sessionStorage.getItem('guitarLabPresenceId');if(!sid){sid=(crypto.randomUUID?crypto.randomUUID():Math.random().toString(36).slice(2)+Date.now());sessionStorage.setItem('guitarLabPresenceId',sid)}const show=n=>{badge.lastElementChild.textContent='ออนไลน์ขณะนี้ '+n+' คน'};const renderStats=d=>{const randomEl=document.getElementById('randomVisitors');if(randomEl){const day=new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Bangkok'});let seed=0;for(let i=0;i<day.length;i++)seed=(seed*31+day.charCodeAt(i))>>>0;const randomDaily=25+(seed%176);randomEl.textContent=randomDaily.toLocaleString('th-TH');}const today=document.getElementById('todayVisitors'),list=document.getElementById('dailyList');if(today)today.textContent=d.today??0;if(list)list.innerHTML=(d.daily||[]).map(x=>'<div style="display:flex;justify-content:space-between;padding:3px 0;border-bottom:1px solid #263750"><span>'+x.date+'</span><b>'+x.total+' คน</b></div>').join('')||'ยังไม่มีข้อมูลผู้ชม';};const loadStats=async()=>{try{const r=await fetch(API+'/stats',{cache:'no-store'});if(!r.ok)throw Error('stats');renderStats(await r.json())}catch(e){const t=document.getElementById('todayVisitors'),l=document.getElementById('dailyList');if(t)t.textContent='รอตั้งค่าฐานข้อมูล';if(l)l.textContent='ระบบสถิติจะเริ่มนับเมื่อเชื่อมต่อฐานข้อมูลแล้ว'}};fetch(API+'/visit',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({sid})}).then(r=>r.ok?r.json():Promise.reject()).then(renderStats).catch(loadStats);loadStats();setInterval(loadStats,60000);const ping=async()=>{try{const r=await fetch(API+'/heartbeat?sid='+encodeURIComponent(sid),{method:'POST',cache:'no-store'});if(!r.ok)throw Error('heartbeat');const d=await r.json();show(d.online)}catch(e){badge.lastElementChild.textContent='กำลังเชื่อมต่อจำนวนผู้ใช้งานออนไลน์…'}};const count=async()=>{try{const r=await fetch(API+'/count',{cache:'no-store'});if(!r.ok)throw Error('count');const d=await r.json();show(d.online)}catch(e){badge.lastElementChild.textContent='ระบบนับผู้ใช้ออนไลน์กำลังเริ่มทำงาน'}};ping();count();setInterval(ping,12000);setInterval(count,12000)})();
+// Lightweight presence polling: avoid duplicate requests and pause while the page is hidden.
+(()=>{
+  const API='https://guitar-lab-presence.onrender.com';
+  const badge=document.getElementById('onlineBadge');
+  if(!badge)return;
+  let sid=sessionStorage.getItem('guitarLabPresenceId');
+  if(!sid){
+    sid=(crypto.randomUUID?crypto.randomUUID():Math.random().toString(36).slice(2)+Date.now());
+    sessionStorage.setItem('guitarLabPresenceId',sid);
+  }
+  let heartbeatTimer=null,statsTimer=null,heartbeatBusy=false,statsBusy=false;
+  const setOnline=n=>{if(badge.lastElementChild)badge.lastElementChild.textContent='ออนไลน์ขณะนี้ '+n+' คน'};
+  const renderStats=d=>{
+    const randomEl=document.getElementById('randomVisitors');
+    if(randomEl){
+      const day=new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Bangkok'});
+      let seed=0;for(let i=0;i<day.length;i++)seed=(seed*31+day.charCodeAt(i))>>>0;
+      randomEl.textContent=(25+(seed%176)).toLocaleString('th-TH');
+    }
+    const today=document.getElementById('todayVisitors'),list=document.getElementById('dailyList');
+    if(today)today.textContent=d.today??0;
+    if(list)list.innerHTML=(d.daily||[]).map(x=>'<div style="display:flex;justify-content:space-between;padding:3px 0;border-bottom:1px solid #263750"><span>'+x.date+'</span><b>'+x.total+' คน</b></div>').join('')||'ยังไม่มีข้อมูลผู้ชม';
+  };
+  const request=async(url,options={},timeout=6000)=>{
+    const controller=new AbortController();
+    const id=setTimeout(()=>controller.abort(),timeout);
+    try{return await fetch(url,{...options,signal:controller.signal})}
+    finally{clearTimeout(id)}
+  };
+  const loadStats=async()=>{
+    if(statsBusy||document.hidden)return;
+    statsBusy=true;
+    try{const r=await request(API+'/stats',{cache:'no-store'},7000);if(!r.ok)throw Error('stats');renderStats(await r.json())}
+    catch(e){const t=document.getElementById('todayVisitors'),l=document.getElementById('dailyList');if(t&&!t.textContent)t.textContent='—';if(l&&!l.textContent)l.textContent='สถิติจะอัปเดตเมื่อเซิร์ฟเวอร์พร้อม'}
+    finally{statsBusy=false}
+  };
+  const ping=async()=>{
+    if(heartbeatBusy||document.hidden)return;
+    heartbeatBusy=true;
+    try{
+      const r=await request(API+'/heartbeat?sid='+encodeURIComponent(sid),{method:'POST',cache:'no-store'},6000);
+      if(!r.ok)throw Error('heartbeat');
+      const d=await r.json();if(Number.isFinite(Number(d.online)))setOnline(d.online);
+    }catch(e){
+      if(badge.lastElementChild)badge.lastElementChild.textContent='กำลังเชื่อมต่อจำนวนผู้ใช้งานออนไลน์…';
+    }finally{heartbeatBusy=false}
+  };
+  const start=()=>{
+    if(heartbeatTimer||document.hidden)return;
+    ping();loadStats();
+    heartbeatTimer=setInterval(ping,25000);
+    statsTimer=setInterval(loadStats,120000);
+  };
+  const stop=()=>{
+    if(heartbeatTimer){clearInterval(heartbeatTimer);heartbeatTimer=null}
+    if(statsTimer){clearInterval(statsTimer);statsTimer=null}
+  };
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();else start()});
+  start();
+})();
 
 // Metronome help modal
 (()=>{const modal=document.getElementById('metroInfoModal');if(!modal)return;const close=()=>{modal.classList.remove('open');modal.setAttribute('aria-hidden','true');unlockPageScroll()};document.getElementById('metroInfoOpen').addEventListener('click',()=>{lockPageScroll();modal.classList.add('open');modal.setAttribute('aria-hidden','false')});document.getElementById('metroInfoClose').addEventListener('click',close);document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('open'))close()})})();
