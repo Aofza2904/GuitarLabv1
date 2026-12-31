@@ -28,6 +28,18 @@ body[data-theme="dark"] .mini.active{background:#1a2a20;border-color:var(--lime)
 body[data-theme="dark"] .hero p,body[data-theme="dark"] .steps,body[data-theme="dark"] .nav a{color:#bdcbe0}
 .top-tools{flex-wrap:nowrap}#themeSelect{min-height:34px}
 @media(max-width:390px){.brand{letter-spacing:1px}.brand small{letter-spacing:1.3px}.top-tools{gap:5px}#themeSelect{max-width:82px;padding:6px}}
+
+/* Theme consistency for footer status and visitor panels */
+body[data-theme="original"]{--bg:#090e18;--panel:#111a2a;--line:#263750;--text:#edf4ff;--muted:#9eafc8;--lime:#b7f34a;--blue:#56b8ff;background:radial-gradient(circle at 80% -10%,#1b3151 0,transparent 35%),var(--bg);color:var(--text)}
+body[data-theme="original"] .hero{background:linear-gradient(120deg,#182a42,#111b2b 62%,#17291b)}
+body[data-theme="original"] #onlineBadge,body[data-theme="original"] #dailyStats{background:#101b2b!important;border-color:#31465e!important;color:#dce8f8!important}
+body[data-theme="original"] #dailyStats div,body[data-theme="original"] #dailyStats span{color:inherit}
+body[data-theme="light"] #onlineBadge,body[data-theme="light"] #dailyStats{background:#fff!important;border-color:#d8e1ed!important;color:#26364d!important}
+body[data-theme="light"] #dailyStats div,body[data-theme="light"] #dailyStats span{color:inherit}
+body[data-theme="light"] #dailyStats div[style*="border-bottom"]{border-color:#d8e1ed!important}
+body[data-theme="dark"] #onlineBadge,body[data-theme="dark"] #dailyStats{background:#101a29!important;border-color:#29394f!important;color:#edf4ff!important}
+body[data-theme="dark"] #dailyStats div,body[data-theme="dark"] #dailyStats span{color:inherit}
+body[data-theme="dark"] #dailyStats div[style*="border-bottom"]{border-color:#29394f!important}
 </style></head><body><main class="wrap">
 <header class="top"><div class="brand"><div class="logo">♫</div><div>GUITAR LAB<small>LEARN • PLAY • CREATE</small></div></div><div class="top-tools"><span class="glow-dot" title="GuitarLab พร้อมใช้งาน"></span><label class="theme-label" for="themeSelect">ธีม</label><select id="themeSelect" aria-label="เลือกธีม"><option value="original">ดั้งเดิม</option><option value="light">สว่าง</option><option value="dark">มืด</option></select></div></header>
 <section class="hero"><div class="eyebrow">YOUR GUITAR JOURNEY STARTS HERE</div><h1>ฝึกกีตาร์ให้เป็น<br><span style="color:var(--lime)">เล่นได้อย่างมั่นใจ</span></h1><p>เรียนรู้โน้ต คอร์ด สเกล และจังหวะ ผ่านคอกีตาร์แบบโต้ตอบ พร้อมบทเรียนที่ทำตามได้ทีละขั้น</p><div class="actions"><a class="btn" href="#fret">เริ่มฝึกคอกีตาร์</a><a class="btn alt" href="#lessons">ดูบทเรียน</a></div></section>
