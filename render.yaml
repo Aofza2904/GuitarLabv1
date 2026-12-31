@@ -5,6 +5,7 @@ services:
     rootDir: presence
     buildCommand: npm install
     startCommand: npm start
+    healthCheckPath: /healthz
     envVars:
       - key: DATABASE_URL
         fromDatabase:
