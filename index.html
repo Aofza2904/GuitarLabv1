@@ -365,6 +365,13 @@ body[data-theme="dark"] .key-modal-card .key-note{
 
 /* Mobile fit: show the complete scale fretboard without horizontal scrolling */
 .key-fretboard-scroll{overflow:hidden!important;width:100%;max-width:100%;padding-bottom:2px}.key-fretboard{width:100%;min-width:0!important;grid-template-columns:clamp(22px,7%,34px) repeat(4,minmax(0,1fr));box-sizing:border-box}.key-fret-string-label,.key-fret-cell{min-width:0;height:clamp(32px,8vw,43px);border-right-width:2px}.key-fret-cell .key-fret-note{width:clamp(21px,6.8vw,30px);height:clamp(21px,6.8vw,30px);font-size:clamp(9px,2.8vw,11px);border-width:1.5px}.key-pattern-notes,.key-pattern-notes *{color:#173153!important}.key-pattern-notes{background:#eaf2ff!important;overflow-wrap:anywhere}@media(max-width:560px){.key-fretboard{min-width:0!important;grid-template-columns:25px repeat(4,minmax(0,1fr))}.key-fret-string-label,.key-fret-cell{height:34px}.key-fret-cell .key-fret-note{width:23px;height:23px;font-size:9px}.key-pattern-legend{font-size:10px;gap:9px}}
+/* Contrast fix for scale pattern explanation card */
+body[data-theme="dark"] .key-pattern-notes{background:#17263a!important;color:#f3f7ff!important;border:1px solid #3b587a!important}
+body[data-theme="dark"] .key-pattern-notes *{color:#f3f7ff!important}
+body[data-theme="dark"] .key-pattern-notes b{color:#9bd5ff!important}
+body[data-theme="light"] .key-pattern-notes{background:#e7eef7!important;color:#24364f!important;border:1px solid #c5d3e4!important}
+body[data-theme="light"] .key-pattern-notes *{color:#24364f!important}
+body[data-theme="light"] .key-pattern-notes b{color:#145ca5!important}
 </style></head><body><main class="wrap">
 <header class="top"><div class="brand"><div class="logo">♫</div><div>GUITAR LAB<small>LEARN • PLAY • CREATE</small></div></div><div class="top-tools"><span class="glow-dot" title="GuitarLab พร้อมใช้งาน"></span><label class="theme-label" for="themeSelect">ธีม</label><select id="themeSelect" aria-label="เลือกธีม"><option value="light">สว่าง</option><option value="dark">มืด</option></select><div class="lang-switch" role="group" aria-label="Language"><button type="button" data-lang="th" class="active" aria-pressed="true">TH</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div></div></header>
 <section class="hero"><div class="eyebrow">YOUR GUITAR JOURNEY STARTS HERE</div><h1>ฝึกกีตาร์ให้เป็น<br><span style="color:var(--lime)">เล่นได้อย่างมั่นใจ</span></h1><p>เรียนรู้โน้ต คอร์ด สเกล และจังหวะ ผ่านคอกีตาร์แบบโต้ตอบ พร้อมบทเรียนที่ทำตามได้ทีละขั้น</p><div class="actions"><a class="btn" href="#fret">เริ่มฝึกคอกีตาร์</a><a class="btn alt" href="#lessons">ดูบทเรียน</a></div></section>
