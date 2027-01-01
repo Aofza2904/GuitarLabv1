@@ -381,7 +381,8 @@ body[data-theme="light"] .key-pattern-notes b{color:#145ca5!important}
 main.wrap h1,main.wrap h2,main.wrap h3,main.wrap h4,main.wrap h5,main.wrap h6{scroll-margin-top:90px}
 
 /* Visible numbered edit references for GuitarLab sections */
-.edit-ref-badge{display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;margin:0 10px 4px 0;padding:5px 10px;border:2px solid #60baff;border-radius:13px;background:#174b80;color:#fff;font-size:.62em;font-weight:800;line-height:1.2;letter-spacing:.04em;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.edit-ref-badge{display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;margin:0 10px 4px 0;padding:5px 10px;border:2px solid #2563a6;border-radius:13px;background:#e6f1ff;color:#12345a;font-size:.62em;font-weight:850;line-height:1.2;letter-spacing:.04em;white-space:nowrap;box-shadow:0 2px 7px rgba(15,35,60,.14)}
+body[data-theme="dark"] .edit-ref-badge{border-color:#69c5ff;background:#124b7e;color:#fff;box-shadow:0 2px 9px rgba(0,0,0,.3)}
 @media(max-width:520px){.edit-ref-badge{font-size:.58em;padding:4px 8px;margin-right:7px}}
 </style></head><body><main class="wrap">
 <header class="top"><div class="brand"><div class="logo">♫</div><div>GUITAR LAB<small>LEARN • PLAY • CREATE</small></div></div><div class="top-tools"><span class="glow-dot" title="GuitarLab พร้อมใช้งาน"></span><label class="theme-label" for="themeSelect">ธีม</label><select id="themeSelect" aria-label="เลือกธีม"><option value="light">สว่าง</option><option value="dark">มืด</option></select><div class="lang-switch" role="group" aria-label="Language"><button type="button" data-lang="th" class="active" aria-pressed="true">TH</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div></div></header>
@@ -753,7 +754,7 @@ const themeSelect=document.getElementById('themeSelect');if(themeSelect){const s
 <script>
 /* Version check for the installed Home Screen app. iOS does not permit force-quitting the host app. */
 (()=> {
-  const BUILD_VERSION='2027.01.01.20';
+  const BUILD_VERSION='2027.01.01.21';
   const KEY='guitarLabInstalledBuildVersion';
   const standalone=window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone===true;
   if(!standalone)return;
