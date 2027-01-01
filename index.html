@@ -397,6 +397,18 @@ main.wrap h1,main.wrap h2,main.wrap h3,main.wrap h4,main.wrap h5,main.wrap h6{sc
 .edit-ref-badge{display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;margin:0 10px 4px 0;padding:5px 10px;border:2px solid #2563a6;border-radius:13px;background:#e6f1ff;color:#12345a;font-size:.62em;font-weight:850;line-height:1.2;letter-spacing:.04em;white-space:nowrap;box-shadow:0 2px 7px rgba(15,35,60,.14)}
 body[data-theme="dark"] .edit-ref-badge{border-color:#69c5ff;background:#124b7e;color:#fff;box-shadow:0 2px 9px rgba(0,0,0,.3)}
 @media(max-width:520px){.edit-ref-badge{font-size:.58em;padding:4px 8px;margin-right:7px}}
+
+/* High-contrast edit reference badges (#001 etc.) in every theme */
+main.wrap .edit-ref-badge,
+body[data-theme="dark"] main.wrap .edit-ref-badge,
+body.dark main.wrap .edit-ref-badge{
+  background:#092b4c!important;
+  color:#ffffff!important;
+  -webkit-text-fill-color:#ffffff!important;
+  border:2px solid #63c7ff!important;
+  text-shadow:0 1px 1px rgba(0,0,0,.35);
+  box-shadow:0 3px 10px rgba(0,0,0,.28),0 0 0 2px rgba(99,199,255,.16);
+}
 </style></head><body><main class="wrap">
 <header class="top"><div class="brand"><div class="logo">♫</div><div>GUITAR LAB<small>LEARN • PLAY • CREATE</small></div></div><div class="top-tools"><span class="glow-dot" title="GuitarLab พร้อมใช้งาน"></span><label class="theme-label" for="themeSelect">ธีม</label><select id="themeSelect" aria-label="เลือกธีม"><option value="light">สว่าง</option><option value="dark">มืด</option></select><div class="lang-switch" role="group" aria-label="Language"><button type="button" data-lang="th" class="active" aria-pressed="true">TH</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div></div></header>
 <section class="hero"><div class="eyebrow">YOUR GUITAR JOURNEY STARTS HERE</div><h1>ฝึกกีตาร์ให้เป็น<br><span style="color:var(--lime)">เล่นได้อย่างมั่นใจ</span></h1><p>เรียนรู้โน้ต คอร์ด สเกล และจังหวะ ผ่านคอกีตาร์แบบโต้ตอบ พร้อมบทเรียนที่ทำตามได้ทีละขั้น</p><div class="actions"><a class="btn" href="#fret">เริ่มฝึกคอกีตาร์</a><a class="btn alt" href="#lessons">ดูบทเรียน</a></div></section>
@@ -897,7 +909,7 @@ const themeSelect=document.getElementById('themeSelect');if(themeSelect){const s
 <script>
 /* Version check for the installed Home Screen app. iOS does not permit force-quitting the host app. */
 (()=> {
-  const BUILD_VERSION='2027.01.01.22';
+  const BUILD_VERSION='2027.01.01.24';
   const KEY='guitarLabInstalledBuildVersion';
   const standalone=window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone===true;
   if(!standalone)return;
