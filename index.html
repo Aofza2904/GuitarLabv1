@@ -379,6 +379,10 @@ body[data-theme="light"] .key-pattern-notes b{color:#145ca5!important}
 
 /* Internal edit-reference registry. Codes are stored in DOM data only; never shown to visitors. */
 main.wrap h1,main.wrap h2,main.wrap h3,main.wrap h4,main.wrap h5,main.wrap h6{scroll-margin-top:90px}
+
+/* Visible numbered edit references for GuitarLab sections */
+.edit-ref-badge{display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;margin:0 10px 4px 0;padding:5px 10px;border:2px solid #60baff;border-radius:13px;background:#174b80;color:#fff;font-size:.62em;font-weight:800;line-height:1.2;letter-spacing:.04em;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+@media(max-width:520px){.edit-ref-badge{font-size:.58em;padding:4px 8px;margin-right:7px}}
 </style></head><body><main class="wrap">
 <header class="top"><div class="brand"><div class="logo">♫</div><div>GUITAR LAB<small>LEARN • PLAY • CREATE</small></div></div><div class="top-tools"><span class="glow-dot" title="GuitarLab พร้อมใช้งาน"></span><label class="theme-label" for="themeSelect">ธีม</label><select id="themeSelect" aria-label="เลือกธีม"><option value="light">สว่าง</option><option value="dark">มืด</option></select><div class="lang-switch" role="group" aria-label="Language"><button type="button" data-lang="th" class="active" aria-pressed="true">TH</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div></div></header>
 <section class="hero"><div class="eyebrow">YOUR GUITAR JOURNEY STARTS HERE</div><h1>ฝึกกีตาร์ให้เป็น<br><span style="color:var(--lime)">เล่นได้อย่างมั่นใจ</span></h1><p>เรียนรู้โน้ต คอร์ด สเกล และจังหวะ ผ่านคอกีตาร์แบบโต้ตอบ พร้อมบทเรียนที่ทำตามได้ทีละขั้น</p><div class="actions"><a class="btn" href="#fret">เริ่มฝึกคอกีตาร์</a><a class="btn alt" href="#lessons">ดูบทเรียน</a></div></section>
@@ -749,7 +753,7 @@ const themeSelect=document.getElementById('themeSelect');if(themeSelect){const s
 <script>
 /* Version check for the installed Home Screen app. iOS does not permit force-quitting the host app. */
 (()=> {
-  const BUILD_VERSION='2027.01.01.18';
+  const BUILD_VERSION='2027.01.01.19';
   const KEY='guitarLabInstalledBuildVersion';
   const standalone=window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone===true;
   if(!standalone)return;
@@ -799,5 +803,25 @@ const themeSelect=document.getElementById('themeSelect');if(themeSelect){const s
 })();</script>
 <script>
 (()=>{const root=document.querySelector('main.wrap');if(!root)return;let next=1;const seen=new WeakSet();const addCodes=()=>{root.querySelectorAll('h2,h3,h4').forEach(h=>{if(seen.has(h))return;seen.add(h);const code=String(next++).padStart(3,'0');h.dataset.editCode=code;});};addCodes();const observer=new MutationObserver(addCodes);observer.observe(root,{<script>
-(()=>{const root=document.querySelector('main.wrap');if(!root)return;const headings=[...root.querySelectorAll('h1,h2,h3,h4,h5,h6')];headings.forEach((h,i)=>{const code=String(i+1).padStart(3,'0');h.dataset.editCode=code;h.dataset.editLabel=(h.textContent||'').replace(/\\s+/g,' ').trim();});})();
+(()=> {
+  const root=document.querySelector('main.wrap');
+  if(!root)return;
+  let next=1;
+  const addCodes=()=>{
+    root.querySelectorAll('h2,h3,h4,h5,h6').forEach(h=>{
+      if(h.dataset.editCode)return;
+      const code=String(next++).padStart(3,'0');
+      h.dataset.editCode=code;
+      const badge=document.createElement('span');
+      badge.className='edit-ref-badge';
+      badge.textContent='#'+code;
+      badge.setAttribute('aria-label','รหัสอ้างอิง '+code);
+      badge.title='หมายเลขอ้างอิงสำหรับแจ้งแก้ไข';
+      h.insertBefore(badge,h.firstChild);
+    });
+  };
+  addCodes();
+  const observer=new MutationObserver(addCodes);
+  observer.observe(root,{childList:true,subtree:true});
+})();
 </script>
