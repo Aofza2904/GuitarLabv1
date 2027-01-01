@@ -750,7 +750,7 @@ const themeSelect=document.getElementById('themeSelect');if(themeSelect){const s
 <script>
 /* Version check for the installed Home Screen app. iOS does not permit force-quitting the host app. */
 (()=> {
-  const BUILD_VERSION='2027.01.01.15';
+  const BUILD_VERSION='2027.01.01.16';
   const KEY='guitarLabInstalledBuildVersion';
   const standalone=window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone===true;
   if(!standalone)return;
@@ -799,6 +799,6 @@ const themeSelect=document.getElementById('themeSelect');if(themeSelect){const s
   window.addEventListener('pageshow',checkServerVersion);
 })();</script>
 <script>
-(()=>{const root=document.querySelector('main.wrap');if(!root)return;let next=1;const seen=new WeakSet();const addCodes=()=>{root.querySelectorAll('h2,h3,h4').forEach(h=>{if(seen.has(h))return;seen.add(h);const code=String(next++).padStart(3,'0');h.dataset.editCode=code;const badge=document.createElement('span');badge.className='edit-ref-badge';badge.textContent='#'+code;badge.setAttribute('aria-label','รหัสแก้ไข '+code);badge.title='รหัสอ้างอิงสำหรับแจ้งแก้ไขส่วนนี้';h.insertBefore(badge,h.firstChild);});};addCodes();const observer=new MutationObserver(addCodes);observer.observe(root,{childList:true,subtree:true});})();
+(()=>{const root=document.querySelector('main.wrap');if(!root)return;let next=1;const seen=new WeakSet();const addCodes=()=>{root.querySelectorAll('h2,h3,h4').forEach(h=>{if(seen.has(h))return;seen.add(h);const code=String(next++).padStart(3,'0');h.dataset.editCode=code;});};addCodes();const observer=new MutationObserver(addCodes);observer.observe(root,{childList:true,subtree:true});})();
 </script>
 </body></html>
