@@ -355,6 +355,11 @@ body[data-theme="dark"] .key-modal-card .key-note{
 
 /* Installed-app update notice */
 #guitarLabUpdateOverlay{position:fixed;inset:0;z-index:99999;display:none;align-items:center;justify-content:center;padding:22px;background:rgba(3,8,18,.78);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)}
+#guitarLabUpdateOverlay{position:fixed;inset:0;z-index:2147483000;overscroll-behavior:contain;touch-action:none;overflow:hidden}
+#guitarLabUpdateCard{max-height:calc(100dvh - 44px);overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;-webkit-overflow-scrolling:touch}
+html.guitar-update-lock,body.guitar-update-lock{overflow:hidden!important;overscroll-behavior:none!important}
+body.guitar-update-lock{position:fixed!important;left:0!important;right:0!important;width:100%!important}
+
 #guitarLabUpdateOverlay.show{display:flex}
 #guitarLabUpdateCard{width:min(100%,310px);padding:25px 22px 22px;border:1px solid #344b68;border-radius:22px;background:#101b2c;color:#edf4ff;text-align:center;box-shadow:0 22px 70px #0009;animation:guitarUpdateIn .22s ease-out}
 @keyframes guitarUpdateIn{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
@@ -984,10 +989,17 @@ const themeSelect=document.getElementById('themeSelect');if(themeSelect){const s
   overlay.setAttribute('aria-live','polite');
   overlay.innerHTML='<div id="guitarLabUpdateCard"><div id="guitarLabUpdateTitle">พบเวอร์ชันใหม่</div><p id="guitarLabUpdateMessage">มี GuitarLab เวอร์ชันใหม่พร้อมใช้งาน กดปุ่มด้านล่างเพื่ออัปเดตและโหลดหน้าใหม่อัตโนมัติ</p><div id="guitarLabUpdateDots" aria-hidden="true"><i></i><i></i><i></i></div><button id="guitarLabUpdateButton" type="button">อัปเดตเวอร์ชันใหม่</button></div>';
   document.body.appendChild(overlay);
-  let showing=false,refreshing=false,checking=false;
+  let showing=false,refreshing=false,checking=false,lockedScrollY=0;
+  const lockPage=()=>{
+    lockedScrollY=window.scrollY||window.pageYOffset||0;
+    document.documentElement.classList.add('guitar-update-lock');
+    document.body.classList.add('guitar-update-lock');
+    document.body.style.top=(-lockedScrollY)+'px';
+  };
   const showUpdate=()=>{
     if(showing||refreshing)return;
     showing=true;
+    lockPage();
     overlay.classList.add('show');
   };
   const button=overlay.querySelector('#guitarLabUpdateButton');
