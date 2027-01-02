@@ -457,6 +457,8 @@ body.dark main.wrap .edit-ref-badge{
 .guitar-topic-audio button{padding:9px 12px;border:1px solid var(--line);border-radius:11px;background:var(--panel);color:var(--text);font-weight:800}
 @media(max-width:620px){.guitar-topic-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.guitar-topic-card{min-height:165px;padding:12px}.guitar-topic-card.solo-topic{grid-column:1/-1;min-height:140px}.guitar-topic-dialog{padding:18px 14px 22px;max-height:86dvh}}
 @media(max-width:360px){.guitar-topic-grid{grid-template-columns:1fr}.guitar-topic-card.solo-topic{grid-column:auto}}
+
+.live-tuner{margin-top:14px;padding:14px;border:1px solid var(--line);border-radius:16px;background:var(--panel);text-align:center}.tuner-top{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:12px}.tuner-note{font-size:clamp(58px,15vw,82px);line-height:1.15;font-weight:950;color:var(--blue);margin:8px}.tuner-meter{height:12px;position:relative;margin:18px 8px 10px;border-radius:99px;background:linear-gradient(90deg,#e34b4b,#f1b84a 38%,#22b96b 50%,#f1b84a 62%,#e34b4b);border:1px solid #ffffff35}.tuner-center{position:absolute;left:50%;top:-6px;height:22px;width:2px;background:#fff}.tuner-needle{position:absolute;left:50%;top:-8px;height:26px;width:4px;border-radius:4px;background:#fff;box-shadow:0 0 6px #0009;transform:translateX(-50%);transition:left .08s}.tuner-cents{font-size:14px;font-weight:800;color:var(--muted);min-height:24px}.tuner-strings{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;margin:16px 0}.tuner-strings button{padding:9px 2px;border-radius:10px;border:1px solid var(--line);background:#18263a;color:var(--text);font-size:11px}.tuner-strings button b,.tuner-strings button span{display:block}.tuner-strings button span{font-size:17px;font-weight:900}.tuner-strings button.selected{border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue)}.tuner-strings button.correct{background:#123d2b;border-color:#31d17c;color:#8dffc0}.tuner-help{font-size:11px;color:var(--muted);line-height:1.6}@media(max-width:390px){.tuner-strings{gap:3px}.tuner-strings button{font-size:9px}.tuner-strings button span{font-size:15px}}
 </style></head><body><main class="wrap">
 <header class="top"><div class="brand"><div class="logo">♫</div><div>GUITAR LAB<small>LEARN • PLAY • CREATE</small></div></div><div class="top-tools"><span class="glow-dot" title="GuitarLab พร้อมใช้งาน"></span><label class="theme-label" for="themeSelect">ธีม</label><select id="themeSelect" aria-label="เลือกธีม"><option value="light">สว่าง</option><option value="dark">มืด</option></select><div class="lang-switch" role="group" aria-label="Language"><button type="button" data-lang="th" class="active" aria-pressed="true">TH</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div></div></header>
 <section class="hero"><div class="eyebrow">YOUR GUITAR JOURNEY STARTS HERE</div><h1>ฝึกกีตาร์ให้เป็น<br><span style="color:var(--lime)">เล่นได้อย่างมั่นใจ</span></h1><p>เรียนรู้โน้ต คอร์ด สเกล และจังหวะ ผ่านคอกีตาร์แบบโต้ตอบ พร้อมบทเรียนที่ทำตามได้ทีละขั้น</p><div class="actions"><a class="btn" href="#fret">เริ่มฝึกคอกีตาร์</a><a class="btn alt" href="#lessons">ดูบทเรียน</a></div></section>
@@ -465,6 +467,7 @@ body.dark main.wrap .edit-ref-badge{
 <section id="tuning-category" class="section tuning-category-wrap">
  <div class="head"><div><h2>🎸 หมวดหมู่การฝึกกีตาร์</h2><p>เลือกหัวข้อเพื่อเปิดบทเรียน ภาพประกอบ และวิธีฝึกแบบละเอียด</p></div></div>
  <div class="guitar-topic-grid">
+  <button class="guitar-topic-card tuning-topic" type="button" data-guitar-topic="tuner"><span class="topic-icon">🎯</span><strong>เครื่องตั้งสาย Tuner</strong><small>วัดเสียงจากไมโครโฟน · ตั้งสายทีละเส้น</small><span class="topic-cta">เปิดเครื่องตั้งสาย ›</span></button>
   <button class="guitar-topic-card tuning-topic" type="button" data-guitar-topic="string"><span class="topic-icon">🎛️</span><strong>การตั้งสายกีตาร์</strong><small>วิธีตั้งสายทีละเส้น · E A D G B E</small><span class="topic-cta">ดูวิธีตั้งสาย ›</span></button>
   <button class="guitar-topic-card sound-topic" type="button" data-guitar-topic="ear"><span class="topic-icon">🎧</span><strong>การจูนเสียงด้วยหู</strong><small>ฟังเสียงอ้างอิงและเทียบเสียงสาย</small><span class="topic-cta">เรียนรู้การจูนเสียง ›</span></button>
   <button class="guitar-topic-card solo-topic" type="button" data-guitar-topic="solo"><span class="topic-icon">🎸</span><strong>การโซโล่กีตาร์</strong><small>เริ่มจาก Pentatonic · ฝึกวางนิ้วและเล่นทีละโน้ต</small><span class="topic-cta">เริ่มฝึกโซโล่ ›</span></button>
@@ -1024,7 +1027,7 @@ const themeSelect=document.getElementById('themeSelect');if(themeSelect){const s
 <script>
 /* PWA update prompt: check immediately whenever the installed app resumes. */
 (()=> {
-  const BUILD_VERSION='2027.01.02.30';
+  const BUILD_VERSION='2027.01.02.31';
   const KEY='guitarLabInstalledBuildVersion';
   const standalone=window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone===true;
   if(!standalone)return;
@@ -1118,6 +1121,10 @@ const themeSelect=document.getElementById('themeSelect');if(themeSelect){const s
   const item=data[btn.dataset.guitarTopic];if(!item)return;
   title.textContent=item.name;art.innerHTML=item.art;body.innerHTML=item.html;audio.innerHTML='';
   if(item.audio){audio.innerHTML=notes.map((n,i)=>'<button type="button" data-ref-note="'+i+'">▶ '+n[0]+'</button>').join('')}
+  if(item.tuner){
+   audio.innerHTML='<div class="live-tuner"><div class="tuner-top"><span id="tunerStatus">ไมโครโฟนยังไม่เริ่ม</span><span id="tunerHz">— Hz</span></div><div class="tuner-note" id="tunerNote">—</div><div class="tuner-meter"><div class="tuner-center"></div><div class="tuner-needle" id="tunerNeedle"></div></div><div class="tuner-cents" id="tunerCents">รอเสียงกีตาร์…</div><div class="tuner-strings" id="tunerStrings">'+notes.map((n,i)=>'<button type="button" data-tuner-string="'+i+'" class="'+(i===0?'selected':'')+'"><b>สาย '+(6-i)+'</b><span>'+n[0].split(' · ')[1]+'</span></button>').join('')+'</div><button type="button" class="btn" id="tunerStart">🎙️ เริ่มใช้ไมโครโฟน</button><p class="tuner-help">เลือกสาย 6 → 1 แล้วดีดสายเปล่าทีละสาย เมื่อเสียงตรง ±5 cents จะแสดงสีเขียว</p></div>';
+   setupLiveTuner();
+  }
   modal.classList.add('open');modal.setAttribute('aria-hidden','false');document.body.classList.add('guitar-topic-open');
  }));
  audio.addEventListener('click',e=>{
