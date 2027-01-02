@@ -970,9 +970,9 @@ const themeSelect=document.getElementById('themeSelect');if(themeSelect){const s
 })();
 </script>
 <script>
-/* Live PWA update prompt: detect a newer deployed build and refresh on tap. */
+/* PWA update prompt: check immediately whenever the installed app resumes. */
 (()=> {
-  const BUILD_VERSION='2027.01.02.25';
+  const BUILD_VERSION='2027.01.02.27';
   const KEY='guitarLabInstalledBuildVersion';
   const standalone=window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone===true;
   if(!standalone)return;
@@ -984,9 +984,9 @@ const themeSelect=document.getElementById('themeSelect');if(themeSelect){const s
   overlay.setAttribute('aria-live','polite');
   overlay.innerHTML='<div id="guitarLabUpdateCard"><div id="guitarLabUpdateTitle">พบเวอร์ชันใหม่</div><p id="guitarLabUpdateMessage">มี GuitarLab เวอร์ชันใหม่พร้อมใช้งาน กดปุ่มด้านล่างเพื่ออัปเดตและโหลดหน้าใหม่อัตโนมัติ</p><div id="guitarLabUpdateDots" aria-hidden="true"><i></i><i></i><i></i></div><button id="guitarLabUpdateButton" type="button">อัปเดตเวอร์ชันใหม่</button></div>';
   document.body.appendChild(overlay);
-  let showing=false,refreshing=false;
+  let showing=false,refreshing=false,checking=false;
   const showUpdate=()=>{
-    if(showing)return;
+    if(showing||refreshing)return;
     showing=true;
     overlay.classList.add('show');
   };
@@ -1005,29 +1005,35 @@ const themeSelect=document.getElementById('themeSelect');if(themeSelect){const s
     window.location.replace(url.toString());
   });
 
-  let saved='';
-  try{saved=localStorage.getItem(KEY)||''}catch(_){}
-  if(saved!==BUILD_VERSION)showUpdate();
-
   const checkServerVersion=async()=>{
-    if(document.hidden||refreshing)return;
+    if(document.hidden||refreshing||checking||!navigator.onLine)return;
+    checking=true;
     try{
       const response=await fetch('/version.json?check='+Date.now(),{cache:'no-store'});
       if(!response.ok)return;
       const data=await response.json();
       if(data.version&&data.version!==BUILD_VERSION)showUpdate();
-      else if(data.version===BUILD_VERSION){
-        let current='';
-        try{current=localStorage.getItem(KEY)||''}catch(_){}
-        if(current!==BUILD_VERSION)showUpdate();
-      }
     }catch(_){}
+    finally{checking=false}
   };
+  const onResume=()=>{
+    if(document.hidden||refreshing)return;
+    checkServerVersion();
+    window.setTimeout(checkServerVersion,900);
+    window.setTimeout(checkServerVersion,2400);
+  };
+
+  let saved='';
+  try{saved=localStorage.getItem(KEY)||''}catch(_){}
+  if(saved!==BUILD_VERSION)showUpdate();
+
   checkServerVersion();
   window.setInterval(checkServerVersion,15000);
-  window.addEventListener('focus',checkServerVersion);
-  document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkServerVersion()});
-  window.addEventListener('pageshow',checkServerVersion);
+  document.addEventListener('visibilitychange',onResume);
+  window.addEventListener('pageshow',onResume);
+  window.addEventListener('focus',onResume);
+  window.addEventListener('online',onResume);
+  document.addEventListener('resume',onResume);
 })();</script>
 <script>
 (()=> {
