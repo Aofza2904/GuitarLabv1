@@ -409,6 +409,11 @@ body.dark main.wrap .edit-ref-badge{
   text-shadow:0 1px 1px rgba(0,0,0,.35);
   box-shadow:0 3px 10px rgba(0,0,0,.28),0 0 0 2px rgba(99,199,255,.16);
 }
+
+#guitarLabUpdateButton{display:block;width:100%;min-height:52px;margin:22px 0 0;padding:12px 16px;border:0;border-radius:15px;background:linear-gradient(110deg,#32b9ef,#2362ed);color:#fff;font-size:16px;font-weight:850;box-shadow:0 9px 24px #1769e955}
+#guitarLabUpdateButton:active{transform:scale(.985)}
+#guitarLabUpdateButton:disabled{opacity:.8}
+#guitarLabUpdateOverlay.refreshing #guitarLabUpdateDots{display:flex}
 </style></head><body><main class="wrap">
 <header class="top"><div class="brand"><div class="logo">♫</div><div>GUITAR LAB<small>LEARN • PLAY • CREATE</small></div></div><div class="top-tools"><span class="glow-dot" title="GuitarLab พร้อมใช้งาน"></span><label class="theme-label" for="themeSelect">ธีม</label><select id="themeSelect" aria-label="เลือกธีม"><option value="light">สว่าง</option><option value="dark">มืด</option></select><div class="lang-switch" role="group" aria-label="Language"><button type="button" data-lang="th" class="active" aria-pressed="true">TH</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div></div></header>
 <section class="hero"><div class="eyebrow">YOUR GUITAR JOURNEY STARTS HERE</div><h1>ฝึกกีตาร์ให้เป็น<br><span style="color:var(--lime)">เล่นได้อย่างมั่นใจ</span></h1><p>เรียนรู้โน้ต คอร์ด สเกล และจังหวะ ผ่านคอกีตาร์แบบโต้ตอบ พร้อมบทเรียนที่ทำตามได้ทีละขั้น</p><div class="actions"><a class="btn" href="#fret">เริ่มฝึกคอกีตาร์</a><a class="btn alt" href="#lessons">ดูบทเรียน</a></div></section>
@@ -907,9 +912,9 @@ const themeSelect=document.getElementById('themeSelect');if(themeSelect){const s
 (()=>{const btn=document.getElementById('backToTop');if(!btn)return;let ticking=false;const update=()=>{btn.classList.toggle('visible',(window.scrollY||document.documentElement.scrollTop)>320);ticking=false};window.addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(update)}},{passive:true});btn.addEventListener('click',()=>window.scrollTo({top:0,left:0,behavior:'smooth'}));update()})();
 </script>
 <script>
-/* Version check for the installed Home Screen app. iOS does not permit force-quitting the host app. */
+/* Live PWA update prompt: detect a newer deployed build and refresh on tap. */
 (()=> {
-  const BUILD_VERSION='2027.01.01.24';
+  const BUILD_VERSION='2027.01.02.25';
   const KEY='guitarLabInstalledBuildVersion';
   const standalone=window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone===true;
   if(!standalone)return;
@@ -919,40 +924,49 @@ const themeSelect=document.getElementById('themeSelect');if(themeSelect){const s
   overlay.setAttribute('role','dialog');
   overlay.setAttribute('aria-modal','true');
   overlay.setAttribute('aria-live','polite');
-  overlay.innerHTML='<div id="guitarLabUpdateCard"><div id="guitarLabUpdateTitle">กำลังอัปเดต</div><p id="guitarLabUpdateMessage">โปรดรอสักครู่…</p><div id="guitarLabUpdateDots" aria-hidden="true"><i></i><i></i><i></i></div><div id="guitarLabUpdateCheck" aria-hidden="true">✓</div></div>';
+  overlay.innerHTML='<div id="guitarLabUpdateCard"><div id="guitarLabUpdateTitle">พบเวอร์ชันใหม่</div><p id="guitarLabUpdateMessage">มี GuitarLab เวอร์ชันใหม่พร้อมใช้งาน กดปุ่มด้านล่างเพื่ออัปเดตและโหลดหน้าใหม่อัตโนมัติ</p><div id="guitarLabUpdateDots" aria-hidden="true"><i></i><i></i><i></i></div><button id="guitarLabUpdateButton" type="button">อัปเดตเวอร์ชันใหม่</button></div>';
   document.body.appendChild(overlay);
-
-  let showing=false;
-  let completed=false;
+  let showing=false,refreshing=false;
   const showUpdate=()=>{
     if(showing)return;
     showing=true;
     overlay.classList.add('show');
-    window.setTimeout(()=>{
-      document.getElementById('guitarLabUpdateTitle').textContent='อัปเดตเสร็จสิ้น!';
-      document.getElementById('guitarLabUpdateMessage').textContent='กรุณาปิดแอป แล้วเปิดแอปอีกครั้ง เพื่อใช้งานเวอร์ชันล่าสุด';
-      overlay.classList.add('done');
-      completed=true;
-      try{localStorage.setItem(KEY,BUILD_VERSION)}catch(_){}
-    },1800);
   };
+  const button=overlay.querySelector('#guitarLabUpdateButton');
+  button.addEventListener('click',()=>{
+    if(refreshing)return;
+    refreshing=true;
+    button.disabled=true;
+    button.textContent='กำลังโหลดเวอร์ชันใหม่…';
+    overlay.querySelector('#guitarLabUpdateTitle').textContent='กำลังอัปเดต';
+    overlay.querySelector('#guitarLabUpdateMessage').textContent='กำลังโหลดหน้าเว็บเวอร์ชันล่าสุด โปรดรอสักครู่';
+    overlay.classList.add('refreshing');
+    try{localStorage.setItem(KEY,BUILD_VERSION)}catch(_){}
+    const url=new URL(window.location.href);
+    url.searchParams.set('_pwa_refresh',String(Date.now()));
+    window.location.replace(url.toString());
+  });
 
   let saved='';
   try{saved=localStorage.getItem(KEY)||''}catch(_){}
   if(saved!==BUILD_VERSION)showUpdate();
 
   const checkServerVersion=async()=>{
-    if(showing||document.hidden)return;
+    if(document.hidden||refreshing)return;
     try{
       const response=await fetch('/version.json?check='+Date.now(),{cache:'no-store'});
       if(!response.ok)return;
       const data=await response.json();
-      if(data.version && data.version!==BUILD_VERSION)showUpdate();
+      if(data.version&&data.version!==BUILD_VERSION)showUpdate();
+      else if(data.version===BUILD_VERSION){
+        let current='';
+        try{current=localStorage.getItem(KEY)||''}catch(_){}
+        if(current!==BUILD_VERSION)showUpdate();
+      }
     }catch(_){}
   };
-
   checkServerVersion();
-  window.setInterval(checkServerVersion,30000);
+  window.setInterval(checkServerVersion,15000);
   window.addEventListener('focus',checkServerVersion);
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkServerVersion()});
   window.addEventListener('pageshow',checkServerVersion);
