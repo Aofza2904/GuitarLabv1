@@ -414,6 +414,43 @@ body.dark main.wrap .edit-ref-badge{
 #guitarLabUpdateButton:active{transform:scale(.985)}
 #guitarLabUpdateButton:disabled{opacity:.8}
 #guitarLabUpdateOverlay.refreshing #guitarLabUpdateDots{display:flex}
+
+/* Guitar tuning category and standard tuning guide */
+.tuning-category-wrap{margin-top:8px}
+.tuning-category-card{display:flex;align-items:center;gap:14px;width:100%;padding:16px;text-align:left;border:1px solid #315273;border-radius:18px;background:linear-gradient(135deg,#14283e,#102033 60%,#17352f);color:var(--text);text-decoration:none;box-shadow:0 8px 22px #0003}
+.tuning-category-icon{display:grid;place-items:center;flex:0 0 54px;height:54px;border-radius:16px;background:linear-gradient(145deg,#b7f34a,#69c95c);color:#102016;font-size:27px;font-weight:900}
+.tuning-category-card strong{display:block;font-size:17px}.tuning-category-card small{display:block;margin-top:4px;color:#b8c8dc;font-size:12px;line-height:1.5}.tuning-category-arrow{margin-left:auto;color:var(--lime);font-size:24px}
+.tuning-strings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:12px}
+.tuning-string{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px;border:1px solid #314a66;border-radius:13px;background:#0b1625;color:var(--text)}
+.tuning-string strong{font-size:18px}.tuning-string small{display:block;color:var(--muted);font-size:11px}
+.tuning-play{border:1px solid #527b3c;border-radius:10px;background:#1b3323;color:#d7ff9b;padding:8<a href="#tuning-guide">🎛️ จูนเสียง / ตั้งสาย</a> 
+<section id="tuning-category" class="section tuning-category-wrap">
+ <div class="head"><div><h2>🎛️ หมวดหมู่การจูนเสียง</h2><p>ตั้งสายกีตาร์ให้ตรงเสียงก่อนเริ่มฝึก</p></div></div>
+ <a class="tuning-category-card" href="#tuning-guide">
+  <span class="tuning-category-icon">♫</span>
+  <span><strong>การจูนเสียง / ตั้งสายกีตาร์</strong><small>เสียงมาตรฐาน 6 สาย · ฟังเสียงอ้างอิง · วิธีตั้งสายทีละขั้น</small></span>
+  <span class="tuning-category-arrow">›</span>
+ </a>
+</section>
+<section id="tuning-guide" class="section">
+ <div class="head"><div><h2>🎸 การจูนเสียงและตั้งสายกีตาร์</h2><p>Standard Tuning · เรียงจากสาย 6 (เส้นใหญ่) ไปสาย 1 (เส้นเล็ก)</p></div></div>
+ <div class="panel">
+  <p style="margin:0;color:var(--muted);font-size:13px;line-height:1.7">กีตาร์ 6 สายแบบมาตรฐานตั้งเสียงเป็น <b style="color:var(--text)">E – A – D – G – B – E</b> กดปุ่ม “ฟังเสียง” เพื่อฟังโน้ตอ้างอิงทีละสาย แล้วหมุนลูกบิดปรับสายให้เสียงตรงกัน</p>
+  <div class="tuning-strings">
+   <div class="tuning-string"><span><strong>สาย 6 · E2</strong><small>เสียงต่ำสุด · สายใหญ่สุด</small></span><button class="tuning-play" data-frequency="82.41" type="button">▶ ฟังเสียง</button></div>
+   <div class="tuning-string"><span><strong>สาย 5 · A2</strong><small>เสียงลา</small></span><button class="tuning-play" data-frequency="110" type="button">▶ ฟังเสียง</button></div>
+   <div class="tuning-string"><span><strong>สาย 4 · D3</strong><small>เสียงเร</small></span><button class="tuning-play" data-frequency="146.83" type="button">▶ ฟังเสียง</button></div>
+   <div class="tuning-string"><span><strong>สาย 3 · G3</strong><small>เสียงซอล</small></span><button class="tuning-play" data-frequency="196" type="button">▶ ฟังเสียง</button></div>
+   <div class="tuning-string"><span><strong>สาย 2 · B3</strong><small>เสียงที</small></span><button class="tuning-play" data-frequency="246.94" type="button">▶ ฟังเสียง</button></div>
+   <div class="tuning-string"><span><strong>สาย 1 · E4</strong><small>เสียงสูงสุด · สายเล็กสุด</small></span><button class="tuning-play" data-frequency="329.63" type="button">▶ ฟังเสียง</button></div>
+  </div>
+  <div class="tuning-note"><b>วิธีตั้งสายเบื้องต้น</b><br>1. เลือกสายที่ต้องการตั้ง แล้วกดฟังเสียงอ้างอิง<br>2. ดีดสายกีตาร์เปล่าเพียงสายเดียว<br>3. หมุนลูกบิดทีละน้อยเพื่อปรับเสียงให้สูงขึ้นหรือต่ำลงจนตรงกับเสียงอ้างอิง<br>4. ตรวจซ้ำทุกสายจากสาย 6 ถึงสาย 1 และตรวจอีกครั้งหลังตั้งครบ</div>
+  <p style="margin:12px 0 0;color:var(--muted);font-size:12px">หมายเหตุ: เสียงจากปุ่มเป็นเสียงอ้างอิงสังเคราะห์ ไม่ใช่เครื่องวัดความถี่จากไมโครโฟน หากต้องการความแม่นยำสูงให้ใช้แอปหรือเครื่องตั้งสาย (Tuner) และค่อย ๆ หมุนลูกบิด อย่าฝืนเมื่อสายตึงมาก</p>
+ </div>
+</section>
+px 11px;font-weight:800}
+.tuning-play:active{transform:scale(.97)}.tuning-note{margin-top:12px;padding:12px;border-radius:12px;background:#172b22;border:1px solid #355d43;color:#d9f5df;font-size:13px;line-height:1.7}
+@media(min-width:650px){.tuning-strings{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style></head><body><main class="wrap">
 <header class="top"><div class="brand"><div class="logo">♫</div><div>GUITAR LAB<small>LEARN • PLAY • CREATE</small></div></div><div class="top-tools"><span class="glow-dot" title="GuitarLab พร้อมใช้งาน"></span><label class="theme-label" for="themeSelect">ธีม</label><select id="themeSelect" aria-label="เลือกธีม"><option value="light">สว่าง</option><option value="dark">มืด</option></select><div class="lang-switch" role="group" aria-label="Language"><button type="button" data-lang="th" class="active" aria-pressed="true">TH</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div></div></header>
 <section class="hero"><div class="eyebrow">YOUR GUITAR JOURNEY STARTS HERE</div><h1>ฝึกกีตาร์ให้เป็น<br><span style="color:var(--lime)">เล่นได้อย่างมั่นใจ</span></h1><p>เรียนรู้โน้ต คอร์ด สเกล และจังหวะ ผ่านคอกีตาร์แบบโต้ตอบ พร้อมบทเรียนที่ทำตามได้ทีละขั้น</p><div class="actions"><a class="btn" href="#fret">เริ่มฝึกคอกีตาร์</a><a class="btn alt" href="#lessons">ดูบทเรียน</a></div></section>
@@ -910,6 +947,27 @@ const themeSelect=document.getElementById('themeSelect');if(themeSelect){const s
 
 // Show the floating up-arrow only after the page has been scrolled down.
 (()=>{const btn=document.getElementById('backToTop');if(!btn)return;let ticking=false;const update=()=>{btn.classList.toggle('visible',(window.scrollY||document.documentElement.scrollTop)>320);ticking=false};window.addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(update)}},{passive:true});btn.addEventListener('click',()=>window.scrollTo({top:0,left:0,behavior:'smooth'}));update()})();
+</script>
+<script>
+(()=> {
+ document.querySelectorAll('.tuning-play').forEach(button=>{
+  button.addEventListener('click',()=>{
+   const AudioContextClass=window.AudioContext||window.webkitAudioContext;
+   if(!AudioContextClass){button.textContent='ไม่รองรับ';return}
+   try{
+    const ctx=new AudioContextClass();
+    const osc=ctx.createOscillator(),gain=ctx.createGain();
+    osc.type='sine';osc.frequency.value=Number(button.dataset.frequency);
+    gain.gain.setValueAtTime(0.0001,ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.16,ctx.currentTime+0.04);
+    gain.gain.exponentialRampToValueAtTime(0.0001,ctx.currentTime+1.15);
+    osc.connect(gain);gain.connect(ctx.destination);osc.start();osc.stop(ctx.currentTime+1.2);
+    button.textContent='♪ กำลังเล่น';
+    window.setTimeout(()=>{button.textContent='▶ ฟังเสียง';ctx.close()},1250);
+   }catch(_){button.textContent='เล่นเสียงไม่ได้'}
+  });
+ });
+})();
 </script>
 <script>
 /* Live PWA update prompt: detect a newer deployed build and refresh on tap. */
