@@ -820,7 +820,7 @@ const themeSelect=document.getElementById('themeSelect');if(themeSelect){const s
 })();
 
 // Metronome help modal
-(()=>{const modal=document.getElementById('metroInfoModal');if(!modal)return;const close=()=>{modal.classList.remove('open');modal.setAttribute('aria-hidden','true');unlockPageScroll()};document.getElementById('metroInfoOpen').addEventListener('click',()=>{lockPageScroll();modal.classList.add('open');modal.setAttribute('aria-hidden','false')});document.getElementById('metroInfoClose').addEventListener('click',close);document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('open'))close()})})();
+(()=>{const modal=document.getElementById('metroInfoModal');if(!modal)return;const close=()=>{if(tunerCleanup){tunerCleanup();tunerCleanup=null}modal.classList.remove('open');modal.setAttribute('aria-hidden','true');unlockPageScroll()};document.getElementById('metroInfoOpen').addEventListener('click',()=>{lockPageScroll();modal.classList.add('open');modal.setAttribute('aria-hidden','false')});document.getElementById('metroInfoClose').addEventListener('click',close);document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('open'))close()})})();
 // Interactive TAB reading guide
 (()=>{const modal=document.getElementById('tabGuideModal');if(!modal)return;const close=()=>{if(modal.classList.contains('open')){modal.classList.remove('open');modal.setAttribute('aria-hidden','true');unlockPageScroll()}};document.getElementById('openTabGuide').addEventListener('click',()=>{lockPageScroll();modal.classList.add('open');modal.setAttribute('aria-hidden','false')});document.getElementById('tabGuideClose').addEventListener('click',close);modal.querySelectorAll('[data-tab]').forEach(btn=>btn.addEventListener('click',()=>{modal.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===btn));modal.querySelectorAll('.tab-pane').forEach(x=>x.classList.toggle('active',x.id===btn.dataset.tab))}));document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('open'))close()})})();
 
@@ -1117,6 +1117,78 @@ const themeSelect=document.getElementById('themeSelect');if(themeSelect){const s
  ear:{name:'การจูนเสียงด้วยหู',art:svgEar,html:'<p>ฝึกฟังเสียงอ้างอิงแล้วปรับสายให้มีระดับเสียงเดียวกัน เหมาะสำหรับฝึกหูดนตรี แต่ผู้เริ่มต้นควรใช้เครื่องตั้งสายตรวจสอบร่วมด้วย</p><h3>วิธีฝึกฟังและเทียบเสียง</h3><ol><li>กดปุ่มฟังเสียงอ้างอิงของสายที่ต้องการ</li><li>ดีดสายกีตาร์เปล่าของสายเดียวกัน แล้วฟังสลับกัน</li><li>ถ้าเสียงกีตาร์ต่ำกว่าเสียงอ้างอิง ให้ค่อย ๆ ขันสายขึ้น หากสูงกว่าให้คลายลง</li><li>ทำซ้ำจนเสียงใกล้เคียงกัน แล้วตรวจด้วย Tuner</li></ol><div class="guitar-topic-tip"><b>เคล็ดลับ:</b> ฟังทีละสาย ในห้องเงียบ และดีดเบา ๆ ให้เสียงคงที่</div>',audio:true},
  solo:{name:'เริ่มต้นฝึกโซโล่กีตาร์',art:svgSolo,html:'<p>โซโล่คือการเล่นทำนองโน้ตเดี่ยวเพื่อสร้างประโยคดนตรี เริ่มจากสเกล <b>A Minor Pentatonic</b> ซึ่งมีโน้ต A, C, D, E และ G</p><h3>วิธีฝึกสำหรับมือใหม่</h3><ol><li>เริ่มฝึกตำแหน่งสเกลบนภาพ โดยเล่นช้า ๆ ทีละโน้ต</li><li>ใช้นิ้วชี้และนิ้วนางเป็นหลักในตำแหน่งเริ่มต้น</li><li>ดีดลงสลับขึ้น (Down / Up Picking) ให้สม่ำเสมอ</li><li>ฝึกเล่นขึ้นและลงสเกลพร้อมเมโทรนอม เริ่มช้า 60 BPM</li><li>ลองนำโน้ต 3–5 ตัวมาเรียงเป็นวลีสั้น ๆ แล้วเว้นจังหวะหายใจ</li></ol><div class="guitar-topic-tip"><b>เป้าหมายแรก:</b> เล่นโน้ตชัด ไม่รีบ และรักษาจังหวะให้สม่ำเสมอ ก่อนฝึกเทคนิค Hammer-on, Pull-off และ Bend</div>',audio:false}
  };
+
+ let tunerCleanup=null;
+ function setupLiveTuner(){
+  const targetNotes=[{name:'E2',hz:82.41,string:6},{name:'A2',hz:110,string:5},{name:'D3',hz:146.83,string:4},{name:'G3',hz:196,string:3},{name:'B3',hz:246.94,string:2},{name:'E4',hz:329.63,string:1}];
+  let selected=0,stream=null,ctx=null,raf=0,goodFrames=0,lastGood=-1;
+  const $=id=>document.getElementById(id);
+  const status=$('tunerStatus'),note=$('tunerNote'),hz=$('tunerHz'),cents=$('tunerCents'),needle=$('tunerNeedle'),buttons=$('tunerStrings'),start=$('tunerStart');
+  if(!status||!note||!buttons||!start)return;
+  const updateSelected=()=>{
+   buttons.querySelectorAll('button').forEach((b,i)=>{b.classList.toggle('selected',i===selected);});
+   status.textContent='กำลังตั้งสาย '+targetNotes[selected].string+' · '+targetNotes[selected].name;
+   cents.textContent='ดีดสายเปล่าเส้น '+targetNotes[selected].string+' เพื่อวัดเสียง';
+  };
+  buttons.addEventListener('click',e=>{const b=e.target.closest('[data-tuner-string]');if(!b)return;selected=Number(b.dataset.tunerString);goodFrames=0;updateSelected();});
+  const stop=()=>{
+   if(raf)cancelAnimationFrame(raf);raf=0;
+   if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;
+   if(ctx&&ctx.state!=='closed')ctx.close();ctx=null;
+   start.textContent='🎙️ เริ่มใช้ไมโครโฟน';status.textContent='ไมโครโฟนหยุดแล้ว';
+  };
+  const detect=buffer=>{
+   let size=buffer.length,rms=0;
+   for(let i=0;i<size;i++)rms+=buffer[i]*buffer[i];
+   rms=Math.sqrt(rms/size);if(rms<0.012)return null;
+   let best=-1,bestCorr=0;
+   const minLag=Math.floor(ctx.sampleRate/380),maxLag=Math.min(Math.floor(ctx.sampleRate/70),size-1);
+   for(let lag=minLag;lag<=maxLag;lag++){
+    let corr=0;
+    for(let i=0;i<size-lag;i+=2)corr+=buffer[i]*buffer[i+lag];
+    corr/=size-lag;
+    if(corr>bestCorr){bestCorr=corr;best=lag;}
+   }
+   if(best<0||bestCorr<0.01)return null;
+   return ctx.sampleRate/best;
+  };
+  const tick=()=>{
+   if(!ctx||ctx.state==='closed')return;
+   const analyser=ctx._tunerAnalyser,buf=ctx._tunerBuffer;
+   analyser.getFloatTimeDomainData(buf);
+   const freq=detect(buf);
+   if(freq){
+    const midi=69+12*Math.log2(freq/440),rounded=Math.round(midi),ideal=440*Math.pow(2,(rounded-69)/12),diff=1200*Math.log2(freq/ideal);
+    const names=['C','C♯','D','D♯','E','F','F♯','G','G♯','A','A♯','B'],detected=names[(rounded%12+12)%12]+(Math.floor(rounded/12)-1);
+    const target=targetNotes[selected],targetMidi=69+12*Math.log2(target.hz/440),targetDiff=1200*Math.log2(freq/target.hz);
+    note.textContent=detected;hz.textContent=freq.toFixed(1)+' Hz';
+    needle.style.left=(50+Math.max(-50,Math.min(50,targetDiff/50*50)))+'%';
+    const match=Math.abs(targetDiff)<=5;
+    cents.textContent=match?'✓ สาย '+target.string+' ตรงเสียง '+target.name+' แล้ว':(targetDiff<0?'เสียงต่ำกว่า ':'เสียงสูงกว่า ')+target.name+' · '+Math.abs(targetDiff).toFixed(1)+' cents';
+    note.style.color=match?'#31d17c':'var(--blue)';
+    status.textContent=match?'✓ ตรงเสียงแล้ว':'กำลังตรวจสาย '+target.string;
+    const b=buttons.querySelector('[data-tuner-string="'+selected+'"]');
+    if(b)b.classList.toggle('correct',match);
+    if(match&&lastGood!==selected){goodFrames++;if(goodFrames>=3){lastGood=selected;}}
+    if(!match)goodFrames=0;
+   }else{hz.textContent='— Hz';cents.textContent='รอเสียงสายเปล่า…';note.textContent='—';}
+   raf=requestAnimationFrame(tick);
+  };
+  start.addEventListener('click',async()=>{
+   if(stream){stop();return;}
+   try{
+    if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw new Error('เบราว์เซอร์นี้ไม่รองรับไมโครโฟน');
+    stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
+    const AC=window.AudioContext||window.webkitAudioContext;if(!AC)throw new Error('ไม่รองรับการวิเคราะห์เสียง');
+    ctx=new AC();await ctx.resume();
+    const source=ctx.createMediaStreamSource(stream),analyser=ctx.createAnalyser();analyser.fftSize=8192;analyser.smoothingTimeConstant=0.12;
+    source.connect(analyser);ctx._tunerAnalyser=analyser;ctx._tunerBuffer=new Float32Array(analyser.fftSize);
+    start.textContent='⏹ หยุดไมโครโฟน';status.textContent='เปิดไมโครโฟนแล้ว · ดีดสายเปล่า';raf=requestAnimationFrame(tick);
+   }catch(err){stop();status.textContent=err&&err.name==='NotAllowedError'?'ไม่ได้รับอนุญาตใช้ไมโครโฟน':(err.message||'เปิดไมโครโฟนไม่สำเร็จ');cents.textContent='ตรวจสิทธิ์ไมโครโฟนและใช้เว็บไซต์ผ่าน HTTPS';}
+  });
+  updateSelected();
+  tunerCleanup=stop;
+ }
  document.querySelectorAll('[data-guitar-topic]').forEach(btn=>btn.addEventListener('click',()=>{
   const item=data[btn.dataset.guitarTopic];if(!item)return;
   title.textContent=item.name;art.innerHTML=item.art;body.innerHTML=item.html;audio.innerHTML='';
